@@ -27,6 +27,8 @@ CREATE TABLE IF NOT EXISTS datasets (
     filename    TEXT    NOT NULL,
     row_count   INTEGER NOT NULL,
     columns     TEXT    NOT NULL,
+    min_date    TEXT,
+    max_date    TEXT,
     uploaded_at TEXT    NOT NULL DEFAULT (datetime('now'))
 )
 """
@@ -59,7 +61,9 @@ CREATE TABLE IF NOT EXISTS forecast_predictions (
     run_id    INTEGER NOT NULL REFERENCES forecast_runs(id) ON DELETE CASCADE,
     date      TEXT    NOT NULL,
     predicted REAL    NOT NULL,
-    actual    REAL
+    actual    REAL,
+    lower     REAL,
+    upper     REAL
 )
 """
 
@@ -72,6 +76,18 @@ async def init_db():
         await db.execute(CREATE_DATASETS)
         await db.execute(CREATE_FORECAST_RUNS)
         await db.execute(CREATE_FORECAST_PREDICTIONS)
+        # Migrate: add new columns if they don't exist yet
+        migrations = [
+            ("datasets", "min_date", "TEXT"),
+            ("datasets", "max_date", "TEXT"),
+            ("forecast_predictions", "lower", "REAL"),
+            ("forecast_predictions", "upper", "REAL"),
+        ]
+        for table, col, typ in migrations:
+            try:
+                await db.execute(f"ALTER TABLE {table} ADD COLUMN {col} {typ}")
+            except Exception:
+                pass  # column already exists
         await db.commit()
 
 

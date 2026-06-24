@@ -27,6 +27,12 @@ class CompanyOut(BaseModel):
     email: str
     created_at: str
 
+class UpdateProfileRequest(BaseModel):
+    name: Optional[str] = None
+    email: Optional[EmailStr] = None
+    current_password: Optional[str] = None
+    new_password: Optional[str] = None
+
 
 # ── Datasets ──────────────────────────────────────────────────────────────────
 
@@ -36,11 +42,25 @@ class DatasetOut(BaseModel):
     filename: str
     row_count: int
     columns: list[str]
+    min_date: Optional[str]
+    max_date: Optional[str]
     uploaded_at: str
+
+class DatasetQuality(BaseModel):
+    total_rows: int
+    date_gaps: int          # missing days in the date sequence
+    duplicate_dates: int
+    missing_values: dict    # column -> count of nulls (only columns with any nulls)
 
 class DatasetPreview(BaseModel):
     dataset: DatasetOut
     rows: list[dict]
+    quality: DatasetQuality
+
+class AppendResult(BaseModel):
+    dataset: DatasetOut
+    rows_added: int
+    rows_skipped: int
 
 
 # ── Forecasting ───────────────────────────────────────────────────────────────
@@ -79,6 +99,8 @@ class PredictionPoint(BaseModel):
     date: str
     predicted: float
     actual: Optional[float]    # null for future dates not yet in the dataset
+    lower: Optional[float]     # confidence interval lower bound (Prophet/ProphetXGB only)
+    upper: Optional[float]     # confidence interval upper bound (Prophet/ProphetXGB only)
 
 class ForecastDetail(BaseModel):
     run: ForecastRunOut

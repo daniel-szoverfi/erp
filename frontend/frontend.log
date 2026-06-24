@@ -1,0 +1,324 @@
+
+> frontend@0.1.0 dev D:\Code\Web Projects\OneShot\Code\ERP\frontend
+> next dev
+
+▲ Next.js 16.2.6 (Turbopack)
+- Local:         http://localhost:3000
+- Network:       http://10.5.0.2:3000
+- Environments: .env.local
+✓ Ready in 8.7s
+⚠ The "middleware" file convention is deprecated. Please use "proxy" instead. Learn more: https://nextjs.org/docs/messages/middleware-to-proxy
+
+ GET / 307 in 3.9s (next.js: 2.4s, proxy.ts: 733ms, application-code: 835ms)
+ GET /dashboard 200 in 1560ms (next.js: 573ms, proxy.ts: 15ms, application-code: 972ms)
+[browser] A tree hydrated but some attributes of the server rendered HTML didn't match the client properties. This won't be patched up. This can happen if a SSR-ed Client Component used:
+
+- A server/client branch `if (typeof window !== 'undefined')`.
+- Variable input such as `Date.now()` or `Math.random()` which changes each time it's called.
+- Date formatting in a user's locale which doesn't match the server.
+- External changing data without sending a snapshot of it along with the HTML.
+- Invalid HTML tag nesting.
+
+It can also happen if the client has a browser extension installed which messes with the HTML before React loaded.
+
+https://react.dev/link/hydration-mismatch
+
+  ...
+    <HotReload globalError={[...]} webSocket={WebSocket} staticIndicatorState={{pathname:null, ...}}>
+      <AppDevOverlayErrorBoundary globalError={[...]}>
+        <ReplaySsrOnlyErrors>
+        <DevRootHTTPAccessFallbackBoundary>
+          <HTTPAccessFallbackBoundary notFound={<NotAllowedRootHTTPFallbackError>}>
+            <HTTPAccessFallbackErrorBoundary pathname="/dashboard" notFound={<NotAllowedRootHTTPFallbackError>} ...>
+              <RedirectBoundary>
+                <RedirectErrorBoundary router={{...}}>
+                  <Head>
+                  <__next_root_layout_boundary__>
+                    <SegmentViewNode type="layout" pagePath="layout.tsx">
+                      <SegmentTrieNode>
+                      <link>
+                      <script>
+                      <script>
+                      <RootLayout>
+                        <html lang="en" className="inter_5972...">
+                          <body
+                            className="min-h-screen antialiased"
+-                           data-new-gr-c-s-check-loaded="14.1304.0"
+-                           data-gr-ext-installed=""
+                          >
+                  ...
+ 
+    at <unknown> (file://D:/Code/Web Projects/OneShot/Code/ERP/frontend/.next/dev/static/chunks/07vw_next_dist_compiled_react-dom_0a2wv7t._.js:3439:25)
+    at runWithFiberInDEV (file://D:/Code/Web Projects/OneShot/Code/ERP/frontend/.next/dev/static/chunks/07vw_next_dist_compiled_react-dom_0a2wv7t._.js:965:74)
+    at emitPendingHydrationWarnings (file://D:/Code/Web Projects/OneShot/Code/ERP/frontend/.next/dev/static/chunks/07vw_next_dist_compiled_react-dom_0a2wv7t._.js:3438:13)
+    at completeWork (file://D:/Code/Web Projects/OneShot/Code/ERP/frontend/.next/dev/static/chunks/07vw_next_dist_compiled_react-dom_0a2wv7t._.js:6885:102)
+    at runWithFiberInDEV (file://D:/Code/Web Projects/OneShot/Code/ERP/frontend/.next/dev/static/chunks/07vw_next_dist_compiled_react-dom_0a2wv7t._.js:965:131)
+    at completeUnitOfWork (file://D:/Code/Web Projects/OneShot/Code/ERP/frontend/.next/dev/static/chunks/07vw_next_dist_compiled_react-dom_0a2wv7t._.js:9622:23)
+    at performUnitOfWork (file://D:/Code/Web Projects/OneShot/Code/ERP/frontend/.next/dev/static/chunks/07vw_next_dist_compiled_react-dom_0a2wv7t._.js:9557:28)
+    at workLoopConcurrentByScheduler (file://D:/Code/Web Projects/OneShot/Code/ERP/frontend/.next/dev/static/chunks/07vw_next_dist_compiled_react-dom_0a2wv7t._.js:9551:58)
+    at renderRootConcurrent (file://D:/Code/Web Projects/OneShot/Code/ERP/frontend/.next/dev/static/chunks/07vw_next_dist_compiled_react-dom_0a2wv7t._.js:9534:71)
+    at performWorkOnRoot (file://D:/Code/Web Projects/OneShot/Code/ERP/frontend/.next/dev/static/chunks/07vw_next_dist_compiled_react-dom_0a2wv7t._.js:9061:150)
+    at performWorkOnRootViaSchedulerTask (file://D:/Code/Web Projects/OneShot/Code/ERP/frontend/.next/dev/static/chunks/07vw_next_dist_compiled_react-dom_0a2wv7t._.js:10255:9)
+    at MessagePort.performWorkUntilDeadline (file://D:/Code/Web Projects/OneShot/Code/ERP/frontend/.next/dev/static/chunks/07vw_next_dist_compiled_0w0chkj._.js:2647:64) (file://D:/Code/Web Projects/OneShot/Code/ERP/frontend/.next/dev/static/chunks/07vw_next_dist_compiled_react-dom_0a2wv7t._.js:3439:25)
+ GET /datasets 200 in 742ms (next.js: 462ms, proxy.ts: 49ms, application-code: 231ms)
+ GET /forecast/new 404 in 1575ms (next.js: 1498ms, proxy.ts: 7ms, application-code: 70ms)
+ GET /forecast/new 404 in 118ms (next.js: 34ms, proxy.ts: 7ms, application-code: 77ms)
+ GET /datasets 200 in 397ms (next.js: 19ms, proxy.ts: 13ms, application-code: 365ms)
+ GET /forecast/new 404 in 76ms (next.js: 20ms, proxy.ts: 7ms, application-code: 50ms)
+ GET /forecast/new 404 in 108ms (next.js: 34ms, proxy.ts: 10ms, application-code: 64ms)
+ GET /dashboard 200 in 310ms (next.js: 11ms, proxy.ts: 8ms, application-code: 291ms)
+ GET /dashboard 200 in 263ms (next.js: 11ms, proxy.ts: 8ms, application-code: 244ms)
+✓ Compiled in 368ms
+ GET /dashboard 200 in 822ms (next.js: 162ms, proxy.ts: 155ms, application-code: 505ms)
+ GET /dashboard 200 in 296ms (next.js: 11ms, proxy.ts: 8ms, application-code: 277ms)
+ GET /dashboard 200 in 203ms (next.js: 14ms, proxy.ts: 9ms, application-code: 180ms)
+ GET /dashboard 200 in 202ms (next.js: 86ms, proxy.ts: 10ms, application-code: 106ms)
+✓ Compiled in 270ms
+ GET /dashboard 200 in 994ms (next.js: 263ms, proxy.ts: 36ms, application-code: 694ms)
+ GET /dashboard 200 in 597ms (next.js: 10ms, proxy.ts: 8ms, application-code: 579ms)
+ GET /dashboard 200 in 516ms (next.js: 22ms, proxy.ts: 13ms, application-code: 481ms)
+ GET /dashboard 200 in 515ms (next.js: 107ms, proxy.ts: 13ms, application-code: 394ms)
+ GET /dashboard 200 in 513ms (next.js: 194ms, proxy.ts: 15ms, application-code: 305ms)
+ GET /dashboard 200 in 588ms (next.js: 276ms, proxy.ts: 15ms, application-code: 296ms)
+ GET /dashboard 200 in 264ms (next.js: 29ms, proxy.ts: 9ms, application-code: 226ms)
+ GET /dashboard 200 in 163ms (next.js: 12ms, proxy.ts: 4ms, application-code: 147ms)
+ GET /dashboard 200 in 81ms (next.js: 8ms, proxy.ts: 6ms, application-code: 67ms)
+✓ Compiled in 252ms
+ GET /dashboard 200 in 635ms (next.js: 160ms, proxy.ts: 34ms, application-code: 441ms)
+ GET /dashboard 200 in 279ms (next.js: 11ms, proxy.ts: 7ms, application-code: 261ms)
+ GET /dashboard 200 in 190ms (next.js: 12ms, proxy.ts: 9ms, application-code: 168ms)
+ GET /dashboard 200 in 188ms (next.js: 93ms, proxy.ts: 9ms, application-code: 86ms)
+ GET /dashboard 200 in 1390ms (next.js: 499ms, proxy.ts: 7ms, application-code: 884ms)
+ GET /dashboard 200 in 479ms (next.js: 141ms, proxy.ts: 24ms, application-code: 314ms)
+ GET /dashboard 200 in 175ms (next.js: 81ms, proxy.ts: 8ms, application-code: 86ms)
+ GET /dashboard 200 in 180ms (next.js: 12ms, proxy.ts: 9ms, application-code: 159ms)
+ GET /dashboard 200 in 1270ms (next.js: 680ms, proxy.ts: 15ms, application-code: 576ms)
+ GET /dashboard 200 in 362ms (next.js: 8ms, proxy.ts: 26ms, application-code: 328ms)
+ GET /dashboard 200 in 261ms (next.js: 21ms, proxy.ts: 11ms, application-code: 229ms)
+ GET /dashboard 200 in 260ms (next.js: 91ms, proxy.ts: 10ms, application-code: 158ms)
+ GET /dashboard 200 in 260ms (next.js: 162ms, proxy.ts: 11ms, application-code: 87ms)
+ GET /dashboard 200 in 648ms (next.js: 152ms, proxy.ts: 30ms, application-code: 466ms)
+ GET /dashboard 200 in 306ms (next.js: 8ms, proxy.ts: 6ms, application-code: 292ms)
+ GET /dashboard 200 in 211ms (next.js: 103ms, proxy.ts: 14ms, application-code: 94ms)
+ GET /dashboard 200 in 216ms (next.js: 12ms, proxy.ts: 15ms, application-code: 189ms)
+✓ Compiled in 158ms
+ GET /dashboard 200 in 371ms (next.js: 138ms, proxy.ts: 29ms, application-code: 205ms)
+✓ Compiled in 148ms
+ GET /dashboard 200 in 305ms (next.js: 129ms, proxy.ts: 24ms, application-code: 153ms)
+✓ Compiled in 188ms
+ GET /dashboard 200 in 431ms (next.js: 176ms, proxy.ts: 32ms, application-code: 223ms)
+✓ Compiled in 268ms
+ GET /dashboard 200 in 562ms (next.js: 301ms, proxy.ts: 44ms, application-code: 218ms)
+ GET /dashboard 200 in 379ms (next.js: 141ms, proxy.ts: 28ms, application-code: 209ms)
+✓ Compiled in 198ms
+ GET /dashboard 200 in 790ms (next.js: 488ms, proxy.ts: 13ms, application-code: 289ms)
+ GET /dashboard 200 in 141ms (next.js: 15ms, proxy.ts: 26ms, application-code: 99ms)
+✓ Compiled in 132ms
+ GET /dashboard 200 in 583ms (next.js: 176ms, proxy.ts: 35ms, application-code: 372ms)
+ GET /dashboard 200 in 154ms (next.js: 16ms, proxy.ts: 11ms, application-code: 127ms)
+✓ Compiled in 263ms
+ GET /dashboard 200 in 389ms (next.js: 165ms, proxy.ts: 37ms, application-code: 186ms)
+✓ Compiled in 113ms
+ GET /dashboard 200 in 492ms (next.js: 148ms, proxy.ts: 32ms, application-code: 311ms)
+ GET /dashboard 200 in 140ms (next.js: 9ms, proxy.ts: 9ms, application-code: 122ms)
+ GET /datasets 200 in 665ms (next.js: 274ms, proxy.ts: 10ms, application-code: 382ms)
+ GET /forecast/new 200 in 830ms (next.js: 617ms, proxy.ts: 9ms, application-code: 204ms)
+✓ Compiled in 185ms
+ GET /forecast/new 200 in 182ms (next.js: 88ms, proxy.ts: 22ms, application-code: 72ms)
+✓ Compiled in 69ms
+ GET /forecast/new 200 in 267ms (next.js: 157ms, proxy.ts: 24ms, application-code: 87ms)
+✓ Compiled in 119ms
+ GET /forecast/new 200 in 178ms (next.js: 93ms, proxy.ts: 18ms, application-code: 67ms)
+ GET /forecast/new 200 in 174ms (next.js: 88ms, proxy.ts: 15ms, application-code: 71ms)
+✓ Compiled in 55ms
+ GET /forecast/new 200 in 304ms (next.js: 85ms, proxy.ts: 20ms, application-code: 200ms)
+ GET /forecast/new 200 in 124ms (next.js: 9ms, proxy.ts: 8ms, application-code: 107ms)
+ GET /forecast/new 200 in 47ms (next.js: 7ms, proxy.ts: 5ms, application-code: 34ms)
+ GET /forecast/new 200 in 327ms (next.js: 5ms, proxy.ts: 9ms, application-code: 313ms)
+ GET /dashboard 200 in 146ms (next.js: 23ms, proxy.ts: 6ms, application-code: 118ms)
+ GET /datasets 200 in 271ms (next.js: 145ms, proxy.ts: 4ms, application-code: 122ms)
+ GET /forecast/new 200 in 35ms (next.js: 5ms, proxy.ts: 5ms, application-code: 26ms)
+ GET /dashboard 200 in 76ms (next.js: 6ms, proxy.ts: 7ms, application-code: 63ms)
+✓ Compiled in 182ms
+✓ Compiled in 147ms
+ GET /datasets 200 in 87ms (next.js: 8ms, proxy.ts: 8ms, application-code: 71ms)
+✓ Compiled in 79ms
+ GET /datasets 200 in 357ms (next.js: 168ms, proxy.ts: 67ms, application-code: 122ms)
+ GET /forecast/new 200 in 223ms (next.js: 144ms, proxy.ts: 6ms, application-code: 73ms)
+ GET /dashboard 200 in 308ms (next.js: 147ms, proxy.ts: 4ms, application-code: 158ms)
+ GET /forecast/4 200 in 6.1s (next.js: 5.9s, proxy.ts: 4ms, application-code: 150ms)
+ GET /dashboard 200 in 112ms (next.js: 8ms, proxy.ts: 7ms, application-code: 97ms)
+ GET /forecast/3 200 in 112ms (next.js: 19ms, proxy.ts: 6ms, application-code: 87ms)
+ GET /dashboard 200 in 102ms (next.js: 6ms, proxy.ts: 4ms, application-code: 93ms)
+ GET /forecast/2 200 in 115ms (next.js: 18ms, proxy.ts: 5ms, application-code: 92ms)
+ GET /dashboard 200 in 70ms (next.js: 5ms, proxy.ts: 4ms, application-code: 62ms)
+ GET /forecast/1 200 in 106ms (next.js: 19ms, proxy.ts: 4ms, application-code: 83ms)
+ GET /dashboard 200 in 92ms (next.js: 5ms, proxy.ts: 5ms, application-code: 82ms)
+ GET /datasets 200 in 70ms (next.js: 6ms, proxy.ts: 5ms, application-code: 59ms)
+ GET /forecast/new 200 in 38ms (next.js: 6ms, proxy.ts: 5ms, application-code: 28ms)
+✓ Compiled in 252ms
+ GET /forecast/new 200 in 549ms (next.js: 160ms, proxy.ts: 5ms, application-code: 385ms)
+ GET /forecast/new 200 in 262ms (next.js: 24ms, proxy.ts: 186ms, application-code: 53ms)
+ GET /forecast/new 200 in 558ms (next.js: 239ms, proxy.ts: 6ms, application-code: 313ms)
+ GET /forecast/new 200 in 513ms (next.js: 152ms, proxy.ts: 27ms, application-code: 334ms)
+ GET /forecast/new 200 in 260ms (next.js: 10ms, proxy.ts: 7ms, application-code: 243ms)
+ GET /forecast/new 200 in 255ms (next.js: 12ms, proxy.ts: 11ms, application-code: 232ms)
+ GET /forecast/new 200 in 253ms (next.js: 84ms, proxy.ts: 8ms, application-code: 161ms)
+ GET /forecast/new 200 in 253ms (next.js: 115ms, proxy.ts: 7ms, application-code: 130ms)
+ GET /forecast/new 200 in 259ms (next.js: 50ms, proxy.ts: 10ms, application-code: 200ms)
+ GET /forecast/new 200 in 264ms (next.js: 7ms, proxy.ts: 5ms, application-code: 253ms)
+ GET /forecast/new 200 in 235ms (next.js: 9ms, proxy.ts: 5ms, application-code: 221ms)
+ GET /forecast/new 200 in 265ms (next.js: 13ms, proxy.ts: 11ms, application-code: 241ms)
+ GET /forecast/new 200 in 262ms (next.js: 82ms, proxy.ts: 10ms, application-code: 170ms)
+ GET /forecast/new 200 in 265ms (next.js: 51ms, proxy.ts: 11ms, application-code: 203ms)
+ GET /forecast/new 200 in 261ms (next.js: 118ms, proxy.ts: 9ms, application-code: 134ms)
+ GET /forecast/new 200 in 265ms (next.js: 8ms, proxy.ts: 9ms, application-code: 247ms)
+ GET /forecast/new 200 in 225ms (next.js: 6ms, proxy.ts: 8ms, application-code: 211ms)
+ GET /forecast/new 200 in 218ms (next.js: 53ms, proxy.ts: 9ms, application-code: 157ms)
+ GET /forecast/new 200 in 221ms (next.js: 17ms, proxy.ts: 9ms, application-code: 194ms)
+ GET /forecast/new 200 in 218ms (next.js: 86ms, proxy.ts: 9ms, application-code: 123ms)
+ GET /forecast/new 200 in 256ms (next.js: 116ms, proxy.ts: 8ms, application-code: 132ms)
+ GET /forecast/new 200 in 174ms (next.js: 6ms, proxy.ts: 4ms, application-code: 163ms)
+ GET /forecast/new 200 in 132ms (next.js: 8ms, proxy.ts: 5ms, application-code: 119ms)
+ GET /forecast/new 200 in 88ms (next.js: 8ms, proxy.ts: 7ms, application-code: 73ms)
+ GET /forecast/new 200 in 86ms (next.js: 42ms, proxy.ts: 6ms, application-code: 38ms)
+✓ Compiled in 45ms
+ GET /forecast/new 200 in 255ms (next.js: 84ms, proxy.ts: 17ms, application-code: 155ms)
+ GET /forecast/new 200 in 69ms (next.js: 30ms, proxy.ts: 8ms, application-code: 31ms)
+✓ Compiled in 134ms
+ GET /forecast/new 200 in 816ms (next.js: 7ms, proxy.ts: 7ms, application-code: 802ms)
+ GET /forecast/new 200 in 359ms (next.js: 85ms, proxy.ts: 21ms, application-code: 253ms)
+ GET /forecast/new 200 in 177ms (next.js: 13ms, proxy.ts: 11ms, application-code: 153ms)
+ GET /forecast/new 200 in 173ms (next.js: 83ms, proxy.ts: 9ms, application-code: 81ms)
+ GET /forecast/new 200 in 178ms (next.js: 48ms, proxy.ts: 10ms, application-code: 120ms)
+ GET /forecast/new 200 in 174ms (next.js: 117ms, proxy.ts: 8ms, application-code: 49ms)
+ GET /forecast/new 200 in 181ms (next.js: 86ms, proxy.ts: 20ms, application-code: 75ms)
+ GET /forecast/new 200 in 187ms (next.js: 107ms, proxy.ts: 20ms, application-code: 60ms)
+✓ Compiled in 126ms
+ GET /forecast/new 200 in 242ms (next.js: 146ms, proxy.ts: 17ms, application-code: 79ms)
+ GET /forecast/new 200 in 219ms (next.js: 6ms, proxy.ts: 5ms, application-code: 208ms)
+ GET /forecasts 200 in 454ms (next.js: 335ms, proxy.ts: 4ms, application-code: 115ms)
+ GET /datasets 200 in 276ms (next.js: 165ms, proxy.ts: 5ms, application-code: 106ms)
+ GET /dashboard 200 in 293ms (next.js: 142ms, proxy.ts: 4ms, application-code: 147ms)
+ GET /forecast/new 200 in 43ms (next.js: 6ms, proxy.ts: 4ms, application-code: 32ms)
+✓ Compiled in 96ms
+ GET /forecast/new 200 in 587ms (next.js: 152ms, proxy.ts: 53ms, application-code: 382ms)
+ GET /forecast/new 200 in 304ms (next.js: 7ms, proxy.ts: 6ms, application-code: 291ms)
+ GET /forecast/new 200 in 329ms (next.js: 26ms, proxy.ts: 26ms, application-code: 277ms)
+ GET /forecast/new 200 in 325ms (next.js: 77ms, proxy.ts: 24ms, application-code: 223ms)
+ GET /forecast/new 200 in 319ms (next.js: 125ms, proxy.ts: 21ms, application-code: 173ms)
+ GET /forecast/new 200 in 313ms (next.js: 160ms, proxy.ts: 18ms, application-code: 136ms)
+ GET /forecast/new 200 in 273ms (next.js: 7ms, proxy.ts: 4ms, application-code: 262ms)
+ GET /forecast/new 200 in 234ms (next.js: 7ms, proxy.ts: 5ms, application-code: 223ms)
+ GET /forecast/new 200 in 266ms (next.js: 18ms, proxy.ts: 9ms, application-code: 239ms)
+ GET /forecast/new 200 in 265ms (next.js: 54ms, proxy.ts: 8ms, application-code: 203ms)
+ GET /forecast/new 200 in 263ms (next.js: 87ms, proxy.ts: 13ms, application-code: 164ms)
+ GET /forecast/new 200 in 258ms (next.js: 121ms, proxy.ts: 9ms, application-code: 128ms)
+ GET /forecast/new 200 in 134ms (next.js: 11ms, proxy.ts: 4ms, application-code: 119ms)
+ GET /forecast/new 200 in 126ms (next.js: 6ms, proxy.ts: 37ms, application-code: 82ms)
+ GET /forecast/new 200 in 46ms (next.js: 5ms, proxy.ts: 4ms, application-code: 36ms)
+✓ Compiled in 173ms
+⨯ ReferenceError: BarChart2 is not defined
+    at module evaluation (src\components\sidebar.tsx:13:63)
+  11 |   { href: "/datasets", label: "Datasets", icon: Database },
+  12 |   { href: "/forecast/new", label: "New Forecast", icon: TrendingUp },
+> 13 |   { href: "/forecast/compare", label: "Compare Models", icon: BarChart2 },
+     |                                                               ^
+  14 |   { href: "/forecasts", label: "Forecast History", icon: History },
+  15 |   { href: "/settings", label: "Settings", icon: Settings },
+  16 | ] {
+  digest: '404004865'
+}
+ GET /forecast/new 200 in 876ms (next.js: 158ms, proxy.ts: 23ms, application-code: 695ms)
+ GET /forecast/new 200 in 621ms (next.js: 508ms, proxy.ts: 40ms, application-code: 73ms)
+ GET /forecast/new 500 in 870ms (next.js: 229ms, proxy.ts: 5ms, application-code: 637ms)
+[browser] Uncaught ReferenceError: BarChart2 is not defined
+    at module evaluation (file://D:/Code/Web Projects/OneShot/Code/ERP/frontend/.next/dev/static/chunks/src_0m9.~g3._.js:82:15)
+    at requireModule (file://D:/Code/Web Projects/OneShot/Code/ERP/frontend/.next/dev/static/chunks/07vw_next_dist_compiled_react-server-dom-turbopack_0upz.6p._.js:95:84)
+    at initializeModuleChunk (file://D:/Code/Web Projects/OneShot/Code/ERP/frontend/.next/dev/static/chunks/07vw_next_dist_compiled_react-server-dom-turbopack_0upz.6p._.js:1110:25)
+    at resolveModuleChunk (file://D:/Code/Web Projects/OneShot/Code/ERP/frontend/.next/dev/static/chunks/07vw_next_dist_compiled_react-server-dom-turbopack_0upz.6p._.js:1030:43)
+    at <unknown> (file://D:/Code/Web Projects/OneShot/Code/ERP/frontend/.next/dev/static/chunks/07vw_next_dist_compiled_react-server-dom-turbopack_0upz.6p._.js:1758:24)
+    at AppLayout (src\app\(app)\layout.tsx:6:7)
+  4 |   return (
+  5 |     <div className="flex min-h-screen">
+> 6 |       <Sidebar />
+    |       ^
+  7 |       <main className="flex-1 ml-64 p-8">{children}</main>
+  8 |     </div>
+  9 |   )
+⚠ Fast Refresh had to perform a full reload due to a runtime error.
+✓ Compiled in 175ms
+⚠ Fast Refresh had to perform a full reload due to a runtime error.
+⚠ Fast Refresh had to perform a full reload when ./src/components/sidebar.tsx changed. Read more: https://nextjs.org/docs/messages/fast-refresh-reload
+⚠ Fast Refresh had to perform a full reload due to a runtime error.
+ GET /forecast/new 200 in 382ms (next.js: 145ms, proxy.ts: 4ms, application-code: 233ms)
+✓ Compiled in 130ms
+ GET /forecast/new 200 in 561ms (next.js: 149ms, proxy.ts: 29ms, application-code: 383ms)
+ GET /forecast/new 200 in 344ms (next.js: 6ms, proxy.ts: 5ms, application-code: 333ms)
+ GET /forecast/new 200 in 300ms (next.js: 31ms, proxy.ts: 24ms, application-code: 245ms)
+ GET /forecast/new 200 in 297ms (next.js: 85ms, proxy.ts: 23ms, application-code: 190ms)
+ GET /forecast/new 200 in 287ms (next.js: 165ms, proxy.ts: 21ms, application-code: 100ms)
+ GET /forecast/new 200 in 294ms (next.js: 134ms, proxy.ts: 20ms, application-code: 140ms)
+ GET /forecast/new 200 in 286ms (next.js: 7ms, proxy.ts: 4ms, application-code: 275ms)
+ GET /forecast/new 200 in 248ms (next.js: 12ms, proxy.ts: 4ms, application-code: 232ms)
+ GET /forecast/new 200 in 239ms (next.js: 14ms, proxy.ts: 14ms, application-code: 212ms)
+ GET /forecast/new 200 in 236ms (next.js: 87ms, proxy.ts: 13ms, application-code: 136ms)
+ GET /forecast/new 200 in 279ms (next.js: 51ms, proxy.ts: 13ms, application-code: 215ms)
+ GET /forecast/new 200 in 276ms (next.js: 126ms, proxy.ts: 13ms, application-code: 137ms)
+ GET /forecast/new 200 in 282ms (next.js: 8ms, proxy.ts: 4ms, application-code: 270ms)
+ GET /forecast/new 200 in 293ms (next.js: 9ms, proxy.ts: 4ms, application-code: 280ms)
+ GET /forecast/new 200 in 253ms (next.js: 19ms, proxy.ts: 11ms, application-code: 223ms)
+ GET /forecast/new 200 in 249ms (next.js: 95ms, proxy.ts: 9ms, application-code: 145ms)
+ GET /forecast/new 200 in 252ms (next.js: 55ms, proxy.ts: 9ms, application-code: 188ms)
+ GET /forecast/new 200 in 297ms (next.js: 128ms, proxy.ts: 13ms, application-code: 156ms)
+ GET /forecast/new 200 in 308ms (next.js: 6ms, proxy.ts: 4ms, application-code: 297ms)
+ GET /forecast/new 200 in 263ms (next.js: 10ms, proxy.ts: 6ms, application-code: 247ms)
+ GET /forecast/new 200 in 254ms (next.js: 61ms, proxy.ts: 9ms, application-code: 183ms)
+ GET /forecast/new 200 in 258ms (next.js: 21ms, proxy.ts: 10ms, application-code: 227ms)
+ GET /forecast/new 200 in 254ms (next.js: 101ms, proxy.ts: 9ms, application-code: 145ms)
+ GET /forecast/new 200 in 278ms (next.js: 134ms, proxy.ts: 7ms, application-code: 136ms)
+ GET /forecast/new 200 in 99ms (next.js: 10ms, proxy.ts: 4ms, application-code: 85ms)
+ GET /forecast/new 200 in 49ms (next.js: 8ms, proxy.ts: 4ms, application-code: 38ms)
+ GET /forecast/new 200 in 546ms (next.js: 150ms, proxy.ts: 20ms, application-code: 376ms)
+ GET /forecast/new 200 in 308ms (next.js: 15ms, proxy.ts: 6ms, application-code: 286ms)
+ GET /forecast/new 200 in 304ms (next.js: 46ms, proxy.ts: 51ms, application-code: 207ms)
+ GET /forecast/new 200 in 310ms (next.js: 13ms, proxy.ts: 54ms, application-code: 243ms)
+ GET /forecast/new 200 in 303ms (next.js: 89ms, proxy.ts: 48ms, application-code: 166ms)
+ GET /forecast/new 200 in 301ms (next.js: 121ms, proxy.ts: 47ms, application-code: 133ms)
+ GET /forecast/new 200 in 264ms (next.js: 7ms, proxy.ts: 4ms, application-code: 253ms)
+ GET /forecast/new 200 in 233ms (next.js: 7ms, proxy.ts: 5ms, application-code: 221ms)
+ GET /forecast/new 200 in 351ms (next.js: 16ms, proxy.ts: 15ms, application-code: 321ms)
+ GET /forecast/new 200 in 349ms (next.js: 48ms, proxy.ts: 14ms, application-code: 287ms)
+ GET /forecast/new 200 in 342ms (next.js: 110ms, proxy.ts: 9ms, application-code: 223ms)
+ GET /forecast/new 200 in 346ms (next.js: 81ms, proxy.ts: 11ms, application-code: 254ms)
+ GET /forecast/new 200 in 346ms (next.js: 12ms, proxy.ts: 6ms, application-code: 328ms)
+ GET /forecast/new 200 in 267ms (next.js: 47ms, proxy.ts: 11ms, application-code: 210ms)
+ GET /forecast/new 200 in 251ms (next.js: 12ms, proxy.ts: 13ms, application-code: 227ms)
+ GET /forecast/new 200 in 250ms (next.js: 47ms, proxy.ts: 12ms, application-code: 191ms)
+ GET /forecast/new 200 in 249ms (next.js: 80ms, proxy.ts: 12ms, application-code: 157ms)
+ GET /forecast/new 200 in 248ms (next.js: 114ms, proxy.ts: 11ms, application-code: 123ms)
+ GET /forecast/new 200 in 262ms (next.js: 11ms, proxy.ts: 4ms, application-code: 246ms)
+ GET /forecast/new 200 in 260ms (next.js: 41ms, proxy.ts: 4ms, application-code: 216ms)
+ GET /forecast/new 200 in 262ms (next.js: 13ms, proxy.ts: 15ms, application-code: 234ms)
+ GET /forecast/new 200 in 260ms (next.js: 49ms, proxy.ts: 13ms, application-code: 198ms)
+ GET /forecast/new 200 in 256ms (next.js: 116ms, proxy.ts: 13ms, application-code: 127ms)
+ GET /forecast/new 200 in 259ms (next.js: 83ms, proxy.ts: 13ms, application-code: 164ms)
+ GET /forecast/new 200 in 93ms (next.js: 14ms, proxy.ts: 4ms, application-code: 75ms)
+ GET /forecast/new 200 in 87ms (next.js: 43ms, proxy.ts: 6ms, application-code: 39ms)
+ GET /settings 200 in 746ms (next.js: 673ms, proxy.ts: 16ms, application-code: 57ms)
+ GET /forecasts 200 in 344ms (next.js: 175ms, proxy.ts: 8ms, application-code: 160ms)
+ GET /forecast/compare 200 in 522ms (next.js: 478ms, proxy.ts: 5ms, application-code: 40ms)
+ GET /datasets 200 in 5.0s (next.js: 164ms, proxy.ts: 4ms, application-code: 4.8s)
+ GET /forecast/new 200 in 43ms (next.js: 10ms, proxy.ts: 4ms, application-code: 29ms)
+ GET /forecast/compare 200 in 48ms (next.js: 7ms, proxy.ts: 8ms, application-code: 33ms)
+ GET /forecasts 200 in 2.7s (next.js: 7ms, proxy.ts: 5ms, application-code: 2.7s)
+ GET /dashboard 200 in 10.0s (next.js: 191ms, proxy.ts: 5ms, application-code: 9.8s)
+ GET /datasets 200 in 5.6s (next.js: 6ms, proxy.ts: 5ms, application-code: 5.6s)
+ GET /forecasts 200 in 16.5s (next.js: 7ms, proxy.ts: 10ms, application-code: 16.4s)
+ GET /forecast/compare 200 in 40ms (next.js: 7ms, proxy.ts: 6ms, application-code: 27ms)
+ GET /forecast/new 200 in 42ms (next.js: 9ms, proxy.ts: 6ms, application-code: 28ms)
+ GET /datasets 200 in 67ms (next.js: 5ms, proxy.ts: 3ms, application-code: 58ms)
+ GET /datasets/2 200 in 1061ms (next.js: 823ms, proxy.ts: 4ms, application-code: 234ms)
+ GET /dashboard 200 in 106ms (next.js: 5ms, proxy.ts: 5ms, application-code: 96ms)
+ GET /forecast/compare 200 in 38ms (next.js: 6ms, proxy.ts: 4ms, application-code: 28ms)
+ GET /forecast/new 200 in 48ms (next.js: 6ms, proxy.ts: 4ms, application-code: 38ms)

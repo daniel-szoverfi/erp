@@ -3,6 +3,7 @@ import type {
   CompanyOut,
   DatasetOut,
   DatasetPreview,
+  AppendResult,
   ForecastRequest,
   ForecastRunOut,
   ForecastDetail,
@@ -59,6 +60,18 @@ export async function getMe(token?: string): Promise<CompanyOut> {
   return apiFetch<CompanyOut>("/auth/me", {}, token)
 }
 
+export async function updateProfile(data: {
+  name?: string
+  email?: string
+  current_password?: string
+  new_password?: string
+}): Promise<CompanyOut> {
+  return apiFetch<CompanyOut>("/auth/me", {
+    method: "PATCH",
+    body: JSON.stringify(data),
+  })
+}
+
 // ── Datasets ─────────────────────────────────────────────────────────────────
 
 export async function getDatasets(token?: string): Promise<DatasetOut[]> {
@@ -76,10 +89,10 @@ export async function uploadDataset(file: File, name?: string): Promise<DatasetO
   return apiFetch<DatasetOut>("/datasets/upload", { method: "POST", body: form })
 }
 
-export async function appendDataset(id: number, file: File): Promise<DatasetOut> {
+export async function appendDataset(id: number, file: File): Promise<AppendResult> {
   const form = new FormData()
   form.append("file", file)
-  return apiFetch<DatasetOut>(`/datasets/${id}/append`, { method: "POST", body: form })
+  return apiFetch<AppendResult>(`/datasets/${id}/append`, { method: "POST", body: form })
 }
 
 export async function deleteDataset(id: number): Promise<void> {

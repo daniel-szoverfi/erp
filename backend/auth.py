@@ -11,7 +11,7 @@ from jose import JWTError, jwt
 from passlib.context import CryptContext
 
 from database import get_db
-from schemas import CompanyOut, LoginRequest, SignupRequest, TokenResponse
+from schemas import CompanyOut, LoginRequest, SignupRequest, TokenResponse, UpdateProfileRequest
 
 SECRET_KEY = os.getenv("SECRET_KEY", "erp-secret-key-change-in-production")
 ALGORITHM = "HS256"
@@ -117,3 +117,51 @@ async def login(body: LoginRequest, db=Depends(get_db)):
 @router.get("/me", response_model=CompanyOut)
 async def me(company: dict = Depends(get_current_company)):
     return CompanyOut(**{k: company[k] for k in ["id", "name", "email", "created_at"]})
+
+
+@router.patch("/me", response_model=CompanyOut)
+async def update_me(
+    body: UpdateProfileRequest,
+    company: dict = Depends(get_current_company),
+    db=Depends(get_db),
+):
+    updates: list[str] = []
+    params: list = []
+
+    if body.name is not None:
+        async with db.execute(
+            "SELECT id FROM companies WHERE name = ? AND id != ?", (body.name, company["id"])
+        ) as cur:
+            if await cur.fetchone():
+                raise HTTPException(status_code=400, detail="Company name already taken")
+        updates.append("name = ?")
+        params.append(body.name)
+
+    if body.email is not None:
+        async with db.execute(
+            "SELECT id FROM companies WHERE email = ? AND id != ?", (body.email, company["id"])
+        ) as cur:
+            if await cur.fetchone():
+                raise HTTPException(status_code=400, detail="Email already in use")
+        updates.append("email = ?")
+        params.append(body.email)
+
+    if body.new_password is not None:
+        if not body.current_password:
+            raise HTTPException(status_code=400, detail="Current password is required to set a new password")
+        if not verify_password(body.current_password, company["password_hash"]):
+            raise HTTPException(status_code=400, detail="Current password is incorrect")
+        updates.append("password_hash = ?")
+        params.append(hash_password(body.new_password))
+
+    if updates:
+        params.append(company["id"])
+        await db.execute(
+            f"UPDATE companies SET {', '.join(updates)} WHERE id = ?", params
+        )
+        await db.commit()
+
+    async with db.execute("SELECT * FROM companies WHERE id = ?", (company["id"],)) as cur:
+        row = await cur.fetchone()
+    row = dict(row)
+    return CompanyOut(**{k: row[k] for k in ["id", "name", "email", "created_at"]})

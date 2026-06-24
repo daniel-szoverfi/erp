@@ -100,10 +100,16 @@ def _build_test_df(
     return test
 
 
-def _predictions_as_records(test: pd.DataFrame, preds: pd.Series) -> list[dict]:
+def _predictions_as_records(
+    test: pd.DataFrame,
+    preds: pd.Series,
+    lower: pd.Series | None = None,
+    upper: pd.Series | None = None,
+) -> list[dict]:
     """
     Build the predictions record list.
     actual is None for future dates that have no data in the dataset.
+    lower/upper are confidence interval bounds (Prophet only).
     """
     records = []
     for date, predicted in zip(preds.index, preds.values):
@@ -116,6 +122,8 @@ def _predictions_as_records(test: pd.DataFrame, preds: pd.Series) -> list[dict]:
             "date":      date.strftime("%Y-%m-%d"),
             "actual":    actual,
             "predicted": round(float(predicted), 4),
+            "lower":     round(float(lower[date]), 4) if lower is not None and date in lower.index else None,
+            "upper":     round(float(upper[date]), 4) if upper is not None and date in upper.index else None,
         })
     return records
 
@@ -135,7 +143,8 @@ def _run_prophet(
     test: pd.DataFrame,
     regressors: list[str],
     holidays_df,
-) -> pd.Series:
+) -> tuple[pd.Series, pd.Series, pd.Series]:
+    """Returns (preds, lower_80, upper_80)."""
     from prophet import Prophet
 
     prophet_train = train[["y"] + regressors].copy()
@@ -150,6 +159,7 @@ def _run_prophet(
         seasonality_prior_scale=10,
         holidays_prior_scale=10,
         changepoint_prior_scale=0.05,
+        interval_width=0.80,
     )
     for col in regressors:
         m.add_regressor(col)
@@ -162,10 +172,12 @@ def _run_prophet(
         future = future.merge(full_reg, on="ds", how="left")
 
     forecast = m.predict(future)
-    return pd.Series(
-        forecast["yhat"].values[-len(test):],
-        index=test.index,
-        name="Prophet",
+    tail = forecast.iloc[-len(test):]
+    idx = test.index
+    return (
+        pd.Series(tail["yhat"].values, index=idx, name="Prophet"),
+        pd.Series(tail["yhat_lower"].values, index=idx, name="lower"),
+        pd.Series(tail["yhat_upper"].values, index=idx, name="upper"),
     )
 
 
@@ -250,6 +262,11 @@ def _run_prophetxgb(
     prophet_components = forecast.set_index("ds")[component_cols].copy()
     prophet_components.index = df_full.index
 
+    # Propagate Prophet's 80% interval to the XGBoost output as an approximation
+    tail = forecast.iloc[-len(test):]
+    lower_series = pd.Series(tail["yhat_lower"].values, index=test.index, name="lower")
+    upper_series = pd.Series(tail["yhat_upper"].values, index=test.index, name="upper")
+
     available_xgb = [c for c in xgb_features if c in df_full.columns]
     df_xgb = pd.concat([df_full[["y"] + available_xgb], prophet_components], axis=1)
     n_test = len(test)
@@ -268,7 +285,8 @@ def _run_prophetxgb(
         params=params, dtrain=Train_dmat, num_boost_round=200,
         evals=[(Test_dmat, "test")], verbose_eval=False,
     )
-    return pd.Series(xgb_model.predict(Test_dmat), index=test.index, name="ProphetXGB")
+    preds = pd.Series(xgb_model.predict(Test_dmat), index=test.index, name="ProphetXGB")
+    return preds, lower_series, upper_series
 
 
 def _run_tbats(train: pd.DataFrame, test: pd.DataFrame) -> pd.Series:
@@ -332,6 +350,9 @@ def run_forecast(
     else:
         holidays_df = None
 
+    lower: pd.Series | None = None
+    upper: pd.Series | None = None
+
     if model_name == "prophet":
         regressors = _build_exog_cols(
             df, use_holidays=False,
@@ -339,7 +360,7 @@ def run_forecast(
             use_marketing=use_marketing,
             use_online_trends=use_online_trends,
         )
-        preds = _run_prophet(train, test, regressors, holidays_df)
+        preds, lower, upper = _run_prophet(train, test, regressors, holidays_df)
 
     elif model_name == "hw":
         preds = _run_hw(train, test)
@@ -370,7 +391,7 @@ def run_forecast(
             use_online_trends=use_online_trends,
             include_promotion=True,
         )
-        preds = _run_prophetxgb(train, test, prophet_regressors, xgb_features, holidays_df)
+        preds, lower, upper = _run_prophetxgb(train, test, prophet_regressors, xgb_features, holidays_df)
 
     elif model_name == "tbats":
         preds = _run_tbats(train, test)
@@ -406,7 +427,7 @@ def run_forecast(
         raise ValueError(f"Unknown model: {model_name}")
 
     metrics  = _compute_metrics_safe(test, preds)
-    predictions = _predictions_as_records(test, preds)
+    predictions = _predictions_as_records(test, preds, lower, upper)
 
     return {
         "mae":         metrics["MAE"],

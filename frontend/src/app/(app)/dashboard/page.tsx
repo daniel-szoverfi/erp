@@ -49,23 +49,26 @@ export default async function DashboardPage() {
   ]
 
   return (
-    <div className="space-y-8">
+    <div className="space-y-8 animate-fade-in-up">
       <div>
-        <h1 className="text-2xl font-bold text-slate-900">Dashboard</h1>
-        <p className="text-sm text-slate-500 mt-1">{summary.company_name}</p>
+        <h1 className="text-2xl font-bold text-gray-900">Dashboard</h1>
+        <p className="text-sm text-gray-500 mt-1">{summary.company_name}</p>
       </div>
 
       {/* Stat cards */}
       <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-4">
         {statCards.map(({ title, value, icon: Icon, description }) => (
-          <Card key={title}>
+          <Card
+            key={title}
+            className="hover:shadow-md cursor-default"
+          >
             <CardHeader className="flex flex-row items-center justify-between space-y-0 pb-2">
-              <CardTitle className="text-sm font-medium text-muted-foreground">{title}</CardTitle>
-              <Icon className="h-4 w-4 text-muted-foreground" />
+              <CardTitle className="text-sm font-medium text-gray-500">{title}</CardTitle>
+              <Icon className="h-4 w-4 text-gray-400" />
             </CardHeader>
             <CardContent>
-              <div className="text-2xl font-bold">{value}</div>
-              <p className="text-xs text-muted-foreground mt-1">{description}</p>
+              <div className="text-2xl font-bold text-gray-900">{value}</div>
+              <p className="text-xs text-gray-400 mt-1">{description}</p>
             </CardContent>
           </Card>
         ))}
@@ -74,16 +77,19 @@ export default async function DashboardPage() {
       {/* Recent forecasts */}
       <Card>
         <CardHeader>
-          <CardTitle>Recent Forecast Runs</CardTitle>
+          <CardTitle className="text-gray-900">Recent Forecast Runs</CardTitle>
         </CardHeader>
         <CardContent>
           {summary.recent_forecasts.length === 0 ? (
-            <p className="text-sm text-muted-foreground py-8 text-center">
-              No forecasts yet.{" "}
-              <Link href="/forecast/new" className="text-primary hover:underline">
-                Run your first forecast →
-              </Link>
-            </p>
+            <div className="py-12 text-center space-y-3">
+              <TrendingUp className="h-10 w-10 text-gray-300 mx-auto" />
+              <p className="text-sm text-gray-400">
+                No forecasts yet.{" "}
+                <Link href="/forecast/new" className="text-blue-600 hover:text-blue-700 hover:underline">
+                  Run your first forecast →
+                </Link>
+              </p>
+            </div>
           ) : (
             <Table>
               <TableHeader>
@@ -100,19 +106,19 @@ export default async function DashboardPage() {
                 {summary.recent_forecasts.map((run) => (
                   <TableRow key={run.id}>
                     <TableCell>
-                      <Link href={`/forecast/${run.id}`} className="font-medium text-indigo-600 hover:underline">
+                      <Link href={`/forecast/${run.id}`} className="font-medium text-blue-600 hover:text-blue-700 hover:underline">
                         {run.model_name.toUpperCase()}
                       </Link>
                     </TableCell>
-                    <TableCell className="text-slate-600">{run.forecast_start}</TableCell>
-                    <TableCell className="text-slate-600">{run.forecast_days}</TableCell>
-                    <TableCell className="font-medium">
+                    <TableCell className="text-gray-600">{run.forecast_start}</TableCell>
+                    <TableCell className="text-gray-600">{run.forecast_days}</TableCell>
+                    <TableCell className="font-medium text-gray-700">
                       {run.mape !== null ? `${run.mape.toFixed(2)}%` : "—"}
                     </TableCell>
                     <TableCell>
                       <StatusBadge status={run.status as ForecastStatus} />
                     </TableCell>
-                    <TableCell className="text-slate-400 text-xs">
+                    <TableCell className="text-gray-400 text-xs">
                       {new Date(run.started_at).toLocaleDateString()}
                     </TableCell>
                   </TableRow>

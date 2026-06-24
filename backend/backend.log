@@ -1,0 +1,511 @@
+INFO:     Will watch for changes in these directories: ['D:\\Code\\Web Projects\\OneShot\\Code\\ERP\\backend']
+INFO:     Uvicorn running on http://127.0.0.1:8000 (Press CTRL+C to quit)
+INFO:     Started reloader process [16220] using WatchFiles
+INFO:     Started server process [19624]
+INFO:     Waiting for application startup.
+INFO:     Application startup complete.
+INFO:     127.0.0.1:55737 - "GET / HTTP/1.1" 200 OK
+INFO:     127.0.0.1:59606 - "GET /dashboard/summary HTTP/1.1" 200 OK
+INFO:     127.0.0.1:60700 - "GET /datasets HTTP/1.1" 200 OK
+INFO:     127.0.0.1:56945 - "GET /datasets HTTP/1.1" 200 OK
+INFO:     127.0.0.1:51986 - "GET /dashboard/summary HTTP/1.1" 200 OK
+INFO:     127.0.0.1:60010 - "GET /dashboard/summary HTTP/1.1" 200 OK
+INFO:     127.0.0.1:61375 - "GET /datasets HTTP/1.1" 200 OK
+INFO:     127.0.0.1:59534 - "GET /datasets HTTP/1.1" 200 OK
+INFO:     127.0.0.1:59534 - "GET /datasets HTTP/1.1" 200 OK
+INFO:     127.0.0.1:54721 - "GET /datasets HTTP/1.1" 200 OK
+INFO:     127.0.0.1:57977 - "GET /dashboard/summary HTTP/1.1" 200 OK
+INFO:     127.0.0.1:57977 - "GET /datasets HTTP/1.1" 200 OK
+INFO:     127.0.0.1:57973 - "GET /datasets HTTP/1.1" 200 OK
+INFO:     127.0.0.1:57973 - "GET /datasets HTTP/1.1" 200 OK
+INFO:     127.0.0.1:57977 - "GET /dashboard/summary HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53894 - "GET /datasets HTTP/1.1" 200 OK
+INFO:     127.0.0.1:57492 - "GET /datasets HTTP/1.1" 200 OK
+INFO:     127.0.0.1:57492 - "GET /datasets HTTP/1.1" 200 OK
+INFO:     127.0.0.1:59977 - "GET /dashboard/summary HTTP/1.1" 200 OK
+INFO:     127.0.0.1:59981 - "GET /forecast/results/4 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:59983 - "GET /datasets HTTP/1.1" 200 OK
+INFO:     127.0.0.1:56603 - "GET /dashboard/summary HTTP/1.1" 200 OK
+INFO:     127.0.0.1:56603 - "GET /forecast/results/3 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:56605 - "GET /datasets HTTP/1.1" 200 OK
+INFO:     127.0.0.1:59033 - "GET /dashboard/summary HTTP/1.1" 200 OK
+INFO:     127.0.0.1:59033 - "GET /forecast/results/2 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:62985 - "GET /datasets HTTP/1.1" 200 OK
+INFO:     127.0.0.1:59033 - "GET /dashboard/summary HTTP/1.1" 200 OK
+INFO:     127.0.0.1:59033 - "GET /forecast/results/1 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:62988 - "GET /datasets HTTP/1.1" 200 OK
+INFO:     127.0.0.1:62990 - "GET /dashboard/summary HTTP/1.1" 200 OK
+INFO:     127.0.0.1:62990 - "GET /datasets HTTP/1.1" 200 OK
+INFO:     127.0.0.1:55166 - "GET /datasets HTTP/1.1" 200 OK
+INFO:     127.0.0.1:55166 - "GET /datasets HTTP/1.1" 200 OK
+WARNING:  WatchFiles detected changes in 'database.py'. Reloading...
+ INFO:     127.0.0.1:62753 - "GET /datasets HTTP/1.1" 200 OK
+INFO:     127.0.0.1:58468 - "GET /datasets HTTP/1.1" 200 OK
+INFO:     127.0.0.1:50304 - "GET /forecast/results HTTP/1.1" 200 OK
+INFO:     127.0.0.1:50305 - "GET /datasets HTTP/1.1" 200 OK
+INFO:     127.0.0.1:50304 - "GET /datasets HTTP/1.1" 200 OK
+INFO:     127.0.0.1:50304 - "GET /dashboard/summary HTTP/1.1" 200 OK
+INFO:     127.0.0.1:50301 - "GET /datasets HTTP/1.1" 200 OK
+INFO:     127.0.0.1:50301 - "GET /datasets HTTP/1.1" 200 OK
+INFO:     127.0.0.1:63412 - "GET /datasets HTTP/1.1" 200 OK
+INFO:     127.0.0.1:56799 - "GET /auth/me HTTP/1.1" 200 OK
+INFO:     127.0.0.1:56799 - "GET /auth/me HTTP/1.1" 200 OK
+INFO:     127.0.0.1:51137 - "GET /forecast/results HTTP/1.1" 200 OK
+INFO:     127.0.0.1:51138 - "GET /datasets HTTP/1.1" 200 OK
+INFO:     127.0.0.1:60635 - "GET /datasets HTTP/1.1" 200 OK
+INFO:     127.0.0.1:51176 - "GET /datasets HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53976 - "OPTIONS /forecast/run HTTP/1.1" 200 OK
+INFO:     127.0.0.1:59880 - "POST /forecast/run HTTP/1.1" 200 OK
+INFO:     127.0.0.1:58680 - "GET /datasets HTTP/1.1" 200 OK
+22:38:11 - cmdstanpy - INFO - Chain [1] start processing
+22:38:12 - cmdstanpy - INFO - Chain [1] done processing
+INFO:     127.0.0.1:59880 - "POST /forecast/run HTTP/1.1" 200 OK
+INFO:     127.0.0.1:54278 - "GET /dashboard/summary HTTP/1.1" 200 OK
+INFO:     127.0.0.1:50789 - "GET /datasets HTTP/1.1" 200 OK
+INFO:     127.0.0.1:54038 - "GET /datasets HTTP/1.1" 200 OK
+INFO:     127.0.0.1:54037 - "GET /forecast/results HTTP/1.1" 200 OK
+INFO:     127.0.0.1:58680 - "GET /datasets HTTP/1.1" 200 OK
+INFO:     127.0.0.1:50788 - "GET /forecast/results HTTP/1.1" 200 OK
+INFO:     127.0.0.1:60593 - "GET /datasets HTTP/1.1" 200 OK
+INFO:     127.0.0.1:60593 - "GET /datasets HTTP/1.1" 200 OK
+INFO:     127.0.0.1:60593 - "GET /datasets HTTP/1.1" 200 OK
+INFO:     127.0.0.1:60070 - "GET /datasets HTTP/1.1" 200 OK
+INFO:     127.0.0.1:59685 - "GET /datasets HTTP/1.1" 200 OK
+INFO:     127.0.0.1:59685 - "GET /datasets/2 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:51564 - "GET /dashboard/summary HTTP/1.1" 200 OK
+INFO:     127.0.0.1:59683 - "GET /datasets HTTP/1.1" 200 OK
+INFO:     127.0.0.1:59683 - "GET /datasets HTTP/1.1" 200 OK
+INFO:     127.0.0.1:59683 - "GET /datasets HTTP/1.1" 200 OK
+INFO:     127.0.0.1:58734 - "GET /datasets HTTP/1.1" 200 OK
+
+  File "C:\Users\Dani\AppData\Local\Programs\Python\Python310\lib\site-packages\uvicorn\server.py", line 75, in run
+    return asyncio_run(self.serve(sockets=sockets), loop_factory=self.config.get_loop_factory())
+  File "C:\Users\Dani\AppData\Local\Programs\Python\Python310\lib\site-packages\uvicorn\_compat.py", line 60, in asyncio_run
+    return loop.run_until_complete(main)
+  File "C:\Users\Dani\AppData\Local\Programs\Python\Python310\lib\asyncio\base_events.py", line 646, in run_until_complete
+    return future.result()
+  File "C:\Users\Dani\AppData\Local\Programs\Python\Python310\lib\site-packages\uvicorn\server.py", line 79, in serve
+    await self._serve(sockets)
+  File "C:\Users\Dani\AppData\Local\Programs\Python\Python310\lib\site-packages\uvicorn\server.py", line 86, in _serve
+    config.load()
+  File "C:\Users\Dani\AppData\Local\Programs\Python\Python310\lib\site-packages\uvicorn\config.py", line 423, in load
+    if self.ssl_context_factory is not None:
+AttributeError: 'Config' object has no attribute 'ssl_context_factory'
+WARNING:  WatchFiles detected changes in 'schemas.py'. Reloading...
+Process SpawnProcess-4:
+Traceback (most recent call last):
+  File "C:\Users\Dani\AppData\Local\Programs\Python\Python310\lib\multiprocessing\process.py", line 315, in _bootstrap
+    self.run()
+  File "C:\Users\Dani\AppData\Local\Programs\Python\Python310\lib\multiprocessing\process.py", line 108, in run
+    self._target(*self._args, **self._kwargs)
+  File "C:\Users\Dani\AppData\Local\Programs\Python\Python310\lib\site-packages\uvicorn\_subprocess.py", line 80, in subprocess_started
+    target(sockets=sockets)
+  File "C:\Users\Dani\AppData\Local\Programs\Python\Python310\lib\site-packages\uvicorn\server.py", line 75, in run
+    return asyncio_run(self.serve(sockets=sockets), loop_factory=self.config.get_loop_factory())
+  File "C:\Users\Dani\AppData\Local\Programs\Python\Python310\lib\site-packages\uvicorn\_compat.py", line 60, in asyncio_run
+    return loop.run_until_complete(main)
+  File "C:\Users\Dani\AppData\Local\Programs\Python\Python310\lib\asyncio\base_events.py", line 646, in run_until_complete
+    return future.result()
+  File "C:\Users\Dani\AppData\Local\Programs\Python\Python310\lib\site-packages\uvicorn\server.py", line 79, in serve
+    await self._serve(sockets)
+  File "C:\Users\Dani\AppData\Local\Programs\Python\Python310\lib\site-packages\uvicorn\server.py", line 86, in _serve
+    config.load()
+  File "C:\Users\Dani\AppData\Local\Programs\Python\Python310\lib\site-packages\uvicorn\config.py", line 423, in load
+    if self.ssl_context_factory is not None:
+AttributeError: 'Config' object has no attribute 'ssl_context_factory'
+WARNING:  WatchFiles detected changes in 'datasets.py'. Reloading...
+Process SpawnProcess-5:
+Traceback (most recent call last):
+  File "C:\Users\Dani\AppData\Local\Programs\Python\Python310\lib\multiprocessing\process.py", line 315, in _bootstrap
+    self.run()
+  File "C:\Users\Dani\AppData\Local\Programs\Python\Python310\lib\multiprocessing\process.py", line 108, in run
+    self._target(*self._args, **self._kwargs)
+  File "C:\Users\Dani\AppData\Local\Programs\Python\Python310\lib\site-packages\uvicorn\_subprocess.py", line 80, in subprocess_started
+    target(sockets=sockets)
+  File "C:\Users\Dani\AppData\Local\Programs\Python\Python310\lib\site-packages\uvicorn\server.py", line 75, in run
+    return asyncio_run(self.serve(sockets=sockets), loop_factory=self.config.get_loop_factory())
+  File "C:\Users\Dani\AppData\Local\Programs\Python\Python310\lib\site-packages\uvicorn\_compat.py", line 60, in asyncio_run
+    return loop.run_until_complete(main)
+  File "C:\Users\Dani\AppData\Local\Programs\Python\Python310\lib\asyncio\base_events.py", line 646, in run_until_complete
+    return future.result()
+  File "C:\Users\Dani\AppData\Local\Programs\Python\Python310\lib\site-packages\uvicorn\server.py", line 79, in serve
+    await self._serve(sockets)
+  File "C:\Users\Dani\AppData\Local\Programs\Python\Python310\lib\site-packages\uvicorn\server.py", line 86, in _serve
+    config.load()
+  File "C:\Users\Dani\AppData\Local\Programs\Python\Python310\lib\site-packages\uvicorn\config.py", line 423, in load
+    if self.ssl_context_factory is not None:
+AttributeError: 'Config' object has no attribute 'ssl_context_factory'
+WARNING:  WatchFiles detected changes in 'datasets.py'. Reloading...
+Process SpawnProcess-6:
+Traceback (most recent call last):
+  File "C:\Users\Dani\AppData\Local\Programs\Python\Python310\lib\multiprocessing\process.py", line 315, in _bootstrap
+    self.run()
+  File "C:\Users\Dani\AppData\Local\Programs\Python\Python310\lib\multiprocessing\process.py", line 108, in run
+    self._target(*self._args, **self._kwargs)
+  File "C:\Users\Dani\AppData\Local\Programs\Python\Python310\lib\site-packages\uvicorn\_subprocess.py", line 80, in subprocess_started
+    target(sockets=sockets)
+  File "C:\Users\Dani\AppData\Local\Programs\Python\Python310\lib\site-packages\uvicorn\server.py", line 75, in run
+    return asyncio_run(self.serve(sockets=sockets), loop_factory=self.config.get_loop_factory())
+  File "C:\Users\Dani\AppData\Local\Programs\Python\Python310\lib\site-packages\uvicorn\_compat.py", line 60, in asyncio_run
+    return loop.run_until_complete(main)
+  File "C:\Users\Dani\AppData\Local\Programs\Python\Python310\lib\asyncio\base_events.py", line 646, in run_until_complete
+    return future.result()
+  File "C:\Users\Dani\AppData\Local\Programs\Python\Python310\lib\site-packages\uvicorn\server.py", line 79, in serve
+    await self._serve(sockets)
+  File "C:\Users\Dani\AppData\Local\Programs\Python\Python310\lib\site-packages\uvicorn\server.py", line 86, in _serve
+    config.load()
+  File "C:\Users\Dani\AppData\Local\Programs\Python\Python310\lib\site-packages\uvicorn\config.py", line 423, in load
+    if self.ssl_context_factory is not None:
+AttributeError: 'Config' object has no attribute 'ssl_context_factory'
+WARNING:  WatchFiles detected changes in 'datasets.py'. Reloading...
+Process SpawnProcess-7:
+Traceback (most recent call last):
+  File "C:\Users\Dani\AppData\Local\Programs\Python\Python310\lib\multiprocessing\process.py", line 315, in _bootstrap
+    self.run()
+  File "C:\Users\Dani\AppData\Local\Programs\Python\Python310\lib\multiprocessing\process.py", line 108, in run
+    self._target(*self._args, **self._kwargs)
+  File "C:\Users\Dani\AppData\Local\Programs\Python\Python310\lib\site-packages\uvicorn\_subprocess.py", line 80, in subprocess_started
+    target(sockets=sockets)
+  File "C:\Users\Dani\AppData\Local\Programs\Python\Python310\lib\site-packages\uvicorn\server.py", line 75, in run
+    return asyncio_run(self.serve(sockets=sockets), loop_factory=self.config.get_loop_factory())
+  File "C:\Users\Dani\AppData\Local\Programs\Python\Python310\lib\site-packages\uvicorn\_compat.py", line 60, in asyncio_run
+    return loop.run_until_complete(main)
+  File "C:\Users\Dani\AppData\Local\Programs\Python\Python310\lib\asyncio\base_events.py", line 646, in run_until_complete
+    return future.result()
+  File "C:\Users\Dani\AppData\Local\Programs\Python\Python310\lib\site-packages\uvicorn\server.py", line 79, in serve
+    await self._serve(sockets)
+  File "C:\Users\Dani\AppData\Local\Programs\Python\Python310\lib\site-packages\uvicorn\server.py", line 86, in _serve
+    config.load()
+  File "C:\Users\Dani\AppData\Local\Programs\Python\Python310\lib\site-packages\uvicorn\config.py", line 423, in load
+    if self.ssl_context_factory is not None:
+AttributeError: 'Config' object has no attribute 'ssl_context_factory'
+WARNING:  WatchFiles detected changes in 'datasets.py'. Reloading...
+Process SpawnProcess-8:
+Traceback (most recent call last):
+  File "C:\Users\Dani\AppData\Local\Programs\Python\Python310\lib\multiprocessing\process.py", line 315, in _bootstrap
+    self.run()
+  File "C:\Users\Dani\AppData\Local\Programs\Python\Python310\lib\multiprocessing\process.py", line 108, in run
+    self._target(*self._args, **self._kwargs)
+  File "C:\Users\Dani\AppData\Local\Programs\Python\Python310\lib\site-packages\uvicorn\_subprocess.py", line 80, in subprocess_started
+    target(sockets=sockets)
+  File "C:\Users\Dani\AppData\Local\Programs\Python\Python310\lib\site-packages\uvicorn\server.py", line 75, in run
+    return asyncio_run(self.serve(sockets=sockets), loop_factory=self.config.get_loop_factory())
+  File "C:\Users\Dani\AppData\Local\Programs\Python\Python310\lib\site-packages\uvicorn\_compat.py", line 60, in asyncio_run
+    return loop.run_until_complete(main)
+  File "C:\Users\Dani\AppData\Local\Programs\Python\Python310\lib\asyncio\base_events.py", line 646, in run_until_complete
+    return future.result()
+  File "C:\Users\Dani\AppData\Local\Programs\Python\Python310\lib\site-packages\uvicorn\server.py", line 79, in serve
+    await self._serve(sockets)
+  File "C:\Users\Dani\AppData\Local\Programs\Python\Python310\lib\site-packages\uvicorn\server.py", line 86, in _serve
+    config.load()
+  File "C:\Users\Dani\AppData\Local\Programs\Python\Python310\lib\site-packages\uvicorn\config.py", line 423, in load
+    if self.ssl_context_factory is not None:
+AttributeError: 'Config' object has no attribute 'ssl_context_factory'
+WARNING:  WatchFiles detected changes in 'datasets.py'. Reloading...
+Process SpawnProcess-9:
+Traceback (most recent call last):
+  File "C:\Users\Dani\AppData\Local\Programs\Python\Python310\lib\multiprocessing\process.py", line 315, in _bootstrap
+    self.run()
+  File "C:\Users\Dani\AppData\Local\Programs\Python\Python310\lib\multiprocessing\process.py", line 108, in run
+    self._target(*self._args, **self._kwargs)
+  File "C:\Users\Dani\AppData\Local\Programs\Python\Python310\lib\site-packages\uvicorn\_subprocess.py", line 80, in subprocess_started
+    target(sockets=sockets)
+  File "C:\Users\Dani\AppData\Local\Programs\Python\Python310\lib\site-packages\uvicorn\server.py", line 75, in run
+    return asyncio_run(self.serve(sockets=sockets), loop_factory=self.config.get_loop_factory())
+  File "C:\Users\Dani\AppData\Local\Programs\Python\Python310\lib\site-packages\uvicorn\_compat.py", line 60, in asyncio_run
+    return loop.run_until_complete(main)
+  File "C:\Users\Dani\AppData\Local\Programs\Python\Python310\lib\asyncio\base_events.py", line 646, in run_until_complete
+    return future.result()
+  File "C:\Users\Dani\AppData\Local\Programs\Python\Python310\lib\site-packages\uvicorn\server.py", line 79, in serve
+    await self._serve(sockets)
+  File "C:\Users\Dani\AppData\Local\Programs\Python\Python310\lib\site-packages\uvicorn\server.py", line 86, in _serve
+    config.load()
+  File "C:\Users\Dani\AppData\Local\Programs\Python\Python310\lib\site-packages\uvicorn\config.py", line 423, in load
+    if self.ssl_context_factory is not None:
+AttributeError: 'Config' object has no attribute 'ssl_context_factory'
+WARNING:  WatchFiles detected changes in 'database.py'. Reloading...
+Process SpawnProcess-10:
+Traceback (most recent call last):
+  File "C:\Users\Dani\AppData\Local\Programs\Python\Python310\lib\multiprocessing\process.py", line 315, in _bootstrap
+    self.run()
+  File "C:\Users\Dani\AppData\Local\Programs\Python\Python310\lib\multiprocessing\process.py", line 108, in run
+    self._target(*self._args, **self._kwargs)
+  File "C:\Users\Dani\AppData\Local\Programs\Python\Python310\lib\site-packages\uvicorn\_subprocess.py", line 80, in subprocess_started
+    target(sockets=sockets)
+  File "C:\Users\Dani\AppData\Local\Programs\Python\Python310\lib\site-packages\uvicorn\server.py", line 75, in run
+    return asyncio_run(self.serve(sockets=sockets), loop_factory=self.config.get_loop_factory())
+  File "C:\Users\Dani\AppData\Local\Programs\Python\Python310\lib\site-packages\uvicorn\_compat.py", line 60, in asyncio_run
+    return loop.run_until_complete(main)
+  File "C:\Users\Dani\AppData\Local\Programs\Python\Python310\lib\asyncio\base_events.py", line 646, in run_until_complete
+    return future.result()
+  File "C:\Users\Dani\AppData\Local\Programs\Python\Python310\lib\site-packages\uvicorn\server.py", line 79, in serve
+    await self._serve(sockets)
+  File "C:\Users\Dani\AppData\Local\Programs\Python\Python310\lib\site-packages\uvicorn\server.py", line 86, in _serve
+    config.load()
+  File "C:\Users\Dani\AppData\Local\Programs\Python\Python310\lib\site-packages\uvicorn\config.py", line 423, in load
+    if self.ssl_context_factory is not None:
+AttributeError: 'Config' object has no attribute 'ssl_context_factory'
+WARNING:  WatchFiles detected changes in 'database.py'. Reloading...
+Process SpawnProcess-11:
+Traceback (most recent call last):
+  File "C:\Users\Dani\AppData\Local\Programs\Python\Python310\lib\multiprocessing\process.py", line 315, in _bootstrap
+    self.run()
+  File "C:\Users\Dani\AppData\Local\Programs\Python\Python310\lib\multiprocessing\process.py", line 108, in run
+    self._target(*self._args, **self._kwargs)
+  File "C:\Users\Dani\AppData\Local\Programs\Python\Python310\lib\site-packages\uvicorn\_subprocess.py", line 80, in subprocess_started
+    target(sockets=sockets)
+  File "C:\Users\Dani\AppData\Local\Programs\Python\Python310\lib\site-packages\uvicorn\server.py", line 75, in run
+    return asyncio_run(self.serve(sockets=sockets), loop_factory=self.config.get_loop_factory())
+  File "C:\Users\Dani\AppData\Local\Programs\Python\Python310\lib\site-packages\uvicorn\_compat.py", line 60, in asyncio_run
+    return loop.run_until_complete(main)
+  File "C:\Users\Dani\AppData\Local\Programs\Python\Python310\lib\asyncio\base_events.py", line 646, in run_until_complete
+    return future.result()
+  File "C:\Users\Dani\AppData\Local\Programs\Python\Python310\lib\site-packages\uvicorn\server.py", line 79, in serve
+    await self._serve(sockets)
+  File "C:\Users\Dani\AppData\Local\Programs\Python\Python310\lib\site-packages\uvicorn\server.py", line 86, in _serve
+    config.load()
+  File "C:\Users\Dani\AppData\Local\Programs\Python\Python310\lib\site-packages\uvicorn\config.py", line 423, in load
+    if self.ssl_context_factory is not None:
+AttributeError: 'Config' object has no attribute 'ssl_context_factory'
+WARNING:  WatchFiles detected changes in 'schemas.py'. Reloading...
+Process SpawnProcess-12:
+Traceback (most recent call last):
+  File "C:\Users\Dani\AppData\Local\Programs\Python\Python310\lib\multiprocessing\process.py", line 315, in _bootstrap
+    self.run()
+  File "C:\Users\Dani\AppData\Local\Programs\Python\Python310\lib\multiprocessing\process.py", line 108, in run
+    self._target(*self._args, **self._kwargs)
+  File "C:\Users\Dani\AppData\Local\Programs\Python\Python310\lib\site-packages\uvicorn\_subprocess.py", line 80, in subprocess_started
+    target(sockets=sockets)
+  File "C:\Users\Dani\AppData\Local\Programs\Python\Python310\lib\site-packages\uvicorn\server.py", line 75, in run
+    return asyncio_run(self.serve(sockets=sockets), loop_factory=self.config.get_loop_factory())
+  File "C:\Users\Dani\AppData\Local\Programs\Python\Python310\lib\site-packages\uvicorn\_compat.py", line 60, in asyncio_run
+    return loop.run_until_complete(main)
+  File "C:\Users\Dani\AppData\Local\Programs\Python\Python310\lib\asyncio\base_events.py", line 646, in run_until_complete
+    return future.result()
+  File "C:\Users\Dani\AppData\Local\Programs\Python\Python310\lib\site-packages\uvicorn\server.py", line 79, in serve
+    await self._serve(sockets)
+  File "C:\Users\Dani\AppData\Local\Programs\Python\Python310\lib\site-packages\uvicorn\server.py", line 86, in _serve
+    config.load()
+  File "C:\Users\Dani\AppData\Local\Programs\Python\Python310\lib\site-packages\uvicorn\config.py", line 423, in load
+    if self.ssl_context_factory is not None:
+AttributeError: 'Config' object has no attribute 'ssl_context_factory'
+WARNING:  WatchFiles detected changes in 'predictor.py'. Reloading...
+Process SpawnProcess-13:
+Traceback (most recent call last):
+  File "C:\Users\Dani\AppData\Local\Programs\Python\Python310\lib\multiprocessing\process.py", line 315, in _bootstrap
+    self.run()
+  File "C:\Users\Dani\AppData\Local\Programs\Python\Python310\lib\multiprocessing\process.py", line 108, in run
+    self._target(*self._args, **self._kwargs)
+  File "C:\Users\Dani\AppData\Local\Programs\Python\Python310\lib\site-packages\uvicorn\_subprocess.py", line 80, in subprocess_started
+    target(sockets=sockets)
+  File "C:\Users\Dani\AppData\Local\Programs\Python\Python310\lib\site-packages\uvicorn\server.py", line 75, in run
+    return asyncio_run(self.serve(sockets=sockets), loop_factory=self.config.get_loop_factory())
+  File "C:\Users\Dani\AppData\Local\Programs\Python\Python310\lib\site-packages\uvicorn\_compat.py", line 60, in asyncio_run
+    return loop.run_until_complete(main)
+  File "C:\Users\Dani\AppData\Local\Programs\Python\Python310\lib\asyncio\base_events.py", line 646, in run_until_complete
+    return future.result()
+  File "C:\Users\Dani\AppData\Local\Programs\Python\Python310\lib\site-packages\uvicorn\server.py", line 79, in serve
+    await self._serve(sockets)
+  File "C:\Users\Dani\AppData\Local\Programs\Python\Python310\lib\site-packages\uvicorn\server.py", line 86, in _serve
+    config.load()
+  File "C:\Users\Dani\AppData\Local\Programs\Python\Python310\lib\site-packages\uvicorn\config.py", line 423, in load
+    if self.ssl_context_factory is not None:
+AttributeError: 'Config' object has no attribute 'ssl_context_factory'
+WARNING:  WatchFiles detected changes in 'predictor.py'. Reloading...
+Process SpawnProcess-14:
+Traceback (most recent call last):
+  File "C:\Users\Dani\AppData\Local\Programs\Python\Python310\lib\multiprocessing\process.py", line 315, in _bootstrap
+    self.run()
+  File "C:\Users\Dani\AppData\Local\Programs\Python\Python310\lib\multiprocessing\process.py", line 108, in run
+    self._target(*self._args, **self._kwargs)
+  File "C:\Users\Dani\AppData\Local\Programs\Python\Python310\lib\site-packages\uvicorn\_subprocess.py", line 80, in subprocess_started
+    target(sockets=sockets)
+  File "C:\Users\Dani\AppData\Local\Programs\Python\Python310\lib\site-packages\uvicorn\server.py", line 75, in run
+    return asyncio_run(self.serve(sockets=sockets), loop_factory=self.config.get_loop_factory())
+  File "C:\Users\Dani\AppData\Local\Programs\Python\Python310\lib\site-packages\uvicorn\_compat.py", line 60, in asyncio_run
+    return loop.run_until_complete(main)
+  File "C:\Users\Dani\AppData\Local\Programs\Python\Python310\lib\asyncio\base_events.py", line 646, in run_until_complete
+    return future.result()
+  File "C:\Users\Dani\AppData\Local\Programs\Python\Python310\lib\site-packages\uvicorn\server.py", line 79, in serve
+    await self._serve(sockets)
+  File "C:\Users\Dani\AppData\Local\Programs\Python\Python310\lib\site-packages\uvicorn\server.py", line 86, in _serve
+    config.load()
+  File "C:\Users\Dani\AppData\Local\Programs\Python\Python310\lib\site-packages\uvicorn\config.py", line 423, in load
+    if self.ssl_context_factory is not None:
+AttributeError: 'Config' object has no attribute 'ssl_context_factory'
+WARNING:  WatchFiles detected changes in 'predictor.py'. Reloading...
+Process SpawnProcess-15:
+Traceback (most recent call last):
+  File "C:\Users\Dani\AppData\Local\Programs\Python\Python310\lib\multiprocessing\process.py", line 315, in _bootstrap
+    self.run()
+  File "C:\Users\Dani\AppData\Local\Programs\Python\Python310\lib\multiprocessing\process.py", line 108, in run
+    self._target(*self._args, **self._kwargs)
+  File "C:\Users\Dani\AppData\Local\Programs\Python\Python310\lib\site-packages\uvicorn\_subprocess.py", line 80, in subprocess_started
+    target(sockets=sockets)
+  File "C:\Users\Dani\AppData\Local\Programs\Python\Python310\lib\site-packages\uvicorn\server.py", line 75, in run
+    return asyncio_run(self.serve(sockets=sockets), loop_factory=self.config.get_loop_factory())
+  File "C:\Users\Dani\AppData\Local\Programs\Python\Python310\lib\site-packages\uvicorn\_compat.py", line 60, in asyncio_run
+    return loop.run_until_complete(main)
+  File "C:\Users\Dani\AppData\Local\Programs\Python\Python310\lib\asyncio\base_events.py", line 646, in run_until_complete
+    return future.result()
+  File "C:\Users\Dani\AppData\Local\Programs\Python\Python310\lib\site-packages\uvicorn\server.py", line 79, in serve
+    await self._serve(sockets)
+  File "C:\Users\Dani\AppData\Local\Programs\Python\Python310\lib\site-packages\uvicorn\server.py", line 86, in _serve
+    config.load()
+  File "C:\Users\Dani\AppData\Local\Programs\Python\Python310\lib\site-packages\uvicorn\config.py", line 423, in load
+    if self.ssl_context_factory is not None:
+AttributeError: 'Config' object has no attribute 'ssl_context_factory'
+WARNING:  WatchFiles detected changes in 'predictor.py'. Reloading...
+Process SpawnProcess-16:
+Traceback (most recent call last):
+  File "C:\Users\Dani\AppData\Local\Programs\Python\Python310\lib\multiprocessing\process.py", line 315, in _bootstrap
+    self.run()
+  File "C:\Users\Dani\AppData\Local\Programs\Python\Python310\lib\multiprocessing\process.py", line 108, in run
+    self._target(*self._args, **self._kwargs)
+  File "C:\Users\Dani\AppData\Local\Programs\Python\Python310\lib\site-packages\uvicorn\_subprocess.py", line 80, in subprocess_started
+    target(sockets=sockets)
+  File "C:\Users\Dani\AppData\Local\Programs\Python\Python310\lib\site-packages\uvicorn\server.py", line 75, in run
+    return asyncio_run(self.serve(sockets=sockets), loop_factory=self.config.get_loop_factory())
+  File "C:\Users\Dani\AppData\Local\Programs\Python\Python310\lib\site-packages\uvicorn\_compat.py", line 60, in asyncio_run
+    return loop.run_until_complete(main)
+  File "C:\Users\Dani\AppData\Local\Programs\Python\Python310\lib\asyncio\base_events.py", line 646, in run_until_complete
+    return future.result()
+  File "C:\Users\Dani\AppData\Local\Programs\Python\Python310\lib\site-packages\uvicorn\server.py", line 79, in serve
+    await self._serve(sockets)
+  File "C:\Users\Dani\AppData\Local\Programs\Python\Python310\lib\site-packages\uvicorn\server.py", line 86, in _serve
+    config.load()
+  File "C:\Users\Dani\AppData\Local\Programs\Python\Python310\lib\site-packages\uvicorn\config.py", line 423, in load
+    if self.ssl_context_factory is not None:
+AttributeError: 'Config' object has no attribute 'ssl_context_factory'
+WARNING:  WatchFiles detected changes in 'forecasting.py'. Reloading...
+Process SpawnProcess-17:
+Traceback (most recent call last):
+  File "C:\Users\Dani\AppData\Local\Programs\Python\Python310\lib\multiprocessing\process.py", line 315, in _bootstrap
+    self.run()
+  File "C:\Users\Dani\AppData\Local\Programs\Python\Python310\lib\multiprocessing\process.py", line 108, in run
+    self._target(*self._args, **self._kwargs)
+  File "C:\Users\Dani\AppData\Local\Programs\Python\Python310\lib\site-packages\uvicorn\_subprocess.py", line 80, in subprocess_started
+    target(sockets=sockets)
+  File "C:\Users\Dani\AppData\Local\Programs\Python\Python310\lib\site-packages\uvicorn\server.py", line 75, in run
+    return asyncio_run(self.serve(sockets=sockets), loop_factory=self.config.get_loop_factory())
+  File "C:\Users\Dani\AppData\Local\Programs\Python\Python310\lib\site-packages\uvicorn\_compat.py", line 60, in asyncio_run
+    return loop.run_until_complete(main)
+  File "C:\Users\Dani\AppData\Local\Programs\Python\Python310\lib\asyncio\base_events.py", line 646, in run_until_complete
+    return future.result()
+  File "C:\Users\Dani\AppData\Local\Programs\Python\Python310\lib\site-packages\uvicorn\server.py", line 79, in serve
+    await self._serve(sockets)
+  File "C:\Users\Dani\AppData\Local\Programs\Python\Python310\lib\site-packages\uvicorn\server.py", line 86, in _serve
+    config.load()
+  File "C:\Users\Dani\AppData\Local\Programs\Python\Python310\lib\site-packages\uvicorn\config.py", line 423, in load
+    if self.ssl_context_factory is not None:
+AttributeError: 'Config' object has no attribute 'ssl_context_factory'
+WARNING:  WatchFiles detected changes in 'forecasting.py'. Reloading...
+Process SpawnProcess-18:
+Traceback (most recent call last):
+  File "C:\Users\Dani\AppData\Local\Programs\Python\Python310\lib\multiprocessing\process.py", line 315, in _bootstrap
+    self.run()
+  File "C:\Users\Dani\AppData\Local\Programs\Python\Python310\lib\multiprocessing\process.py", line 108, in run
+    self._target(*self._args, **self._kwargs)
+  File "C:\Users\Dani\AppData\Local\Programs\Python\Python310\lib\site-packages\uvicorn\_subprocess.py", line 80, in subprocess_started
+    target(sockets=sockets)
+  File "C:\Users\Dani\AppData\Local\Programs\Python\Python310\lib\site-packages\uvicorn\server.py", line 75, in run
+    return asyncio_run(self.serve(sockets=sockets), loop_factory=self.config.get_loop_factory())
+  File "C:\Users\Dani\AppData\Local\Programs\Python\Python310\lib\site-packages\uvicorn\_compat.py", line 60, in asyncio_run
+    return loop.run_until_complete(main)
+  File "C:\Users\Dani\AppData\Local\Programs\Python\Python310\lib\asyncio\base_events.py", line 646, in run_until_complete
+    return future.result()
+  File "C:\Users\Dani\AppData\Local\Programs\Python\Python310\lib\site-packages\uvicorn\server.py", line 79, in serve
+    await self._serve(sockets)
+  File "C:\Users\Dani\AppData\Local\Programs\Python\Python310\lib\site-packages\uvicorn\server.py", line 86, in _serve
+    config.load()
+  File "C:\Users\Dani\AppData\Local\Programs\Python\Python310\lib\site-packages\uvicorn\config.py", line 423, in load
+    if self.ssl_context_factory is not None:
+AttributeError: 'Config' object has no attribute 'ssl_context_factory'
+WARNING:  WatchFiles detected changes in 'datasets.py'. Reloading...
+Process SpawnProcess-19:
+Traceback (most recent call last):
+  File "C:\Users\Dani\AppData\Local\Programs\Python\Python310\lib\multiprocessing\process.py", line 315, in _bootstrap
+    self.run()
+  File "C:\Users\Dani\AppData\Local\Programs\Python\Python310\lib\multiprocessing\process.py", line 108, in run
+    self._target(*self._args, **self._kwargs)
+  File "C:\Users\Dani\AppData\Local\Programs\Python\Python310\lib\site-packages\uvicorn\_subprocess.py", line 80, in subprocess_started
+    target(sockets=sockets)
+  File "C:\Users\Dani\AppData\Local\Programs\Python\Python310\lib\site-packages\uvicorn\server.py", line 75, in run
+    return asyncio_run(self.serve(sockets=sockets), loop_factory=self.config.get_loop_factory())
+  File "C:\Users\Dani\AppData\Local\Programs\Python\Python310\lib\site-packages\uvicorn\_compat.py", line 60, in asyncio_run
+    return loop.run_until_complete(main)
+  File "C:\Users\Dani\AppData\Local\Programs\Python\Python310\lib\asyncio\base_events.py", line 646, in run_until_complete
+    return future.result()
+  File "C:\Users\Dani\AppData\Local\Programs\Python\Python310\lib\site-packages\uvicorn\server.py", line 79, in serve
+    await self._serve(sockets)
+  File "C:\Users\Dani\AppData\Local\Programs\Python\Python310\lib\site-packages\uvicorn\server.py", line 86, in _serve
+    config.load()
+  File "C:\Users\Dani\AppData\Local\Programs\Python\Python310\lib\site-packages\uvicorn\config.py", line 423, in load
+    if self.ssl_context_factory is not None:
+AttributeError: 'Config' object has no attribute 'ssl_context_factory'
+WARNING:  WatchFiles detected changes in 'datasets.py'. Reloading...
+Process SpawnProcess-20:
+Traceback (most recent call last):
+  File "C:\Users\Dani\AppData\Local\Programs\Python\Python310\lib\multiprocessing\process.py", line 315, in _bootstrap
+    self.run()
+  File "C:\Users\Dani\AppData\Local\Programs\Python\Python310\lib\multiprocessing\process.py", line 108, in run
+    self._target(*self._args, **self._kwargs)
+  File "C:\Users\Dani\AppData\Local\Programs\Python\Python310\lib\site-packages\uvicorn\_subprocess.py", line 80, in subprocess_started
+    target(sockets=sockets)
+  File "C:\Users\Dani\AppData\Local\Programs\Python\Python310\lib\site-packages\uvicorn\server.py", line 75, in run
+    return asyncio_run(self.serve(sockets=sockets), loop_factory=self.config.get_loop_factory())
+  File "C:\Users\Dani\AppData\Local\Programs\Python\Python310\lib\site-packages\uvicorn\_compat.py", line 60, in asyncio_run
+    return loop.run_until_complete(main)
+  File "C:\Users\Dani\AppData\Local\Programs\Python\Python310\lib\asyncio\base_events.py", line 646, in run_until_complete
+    return future.result()
+  File "C:\Users\Dani\AppData\Local\Programs\Python\Python310\lib\site-packages\uvicorn\server.py", line 79, in serve
+    await self._serve(sockets)
+  File "C:\Users\Dani\AppData\Local\Programs\Python\Python310\lib\site-packages\uvicorn\server.py", line 86, in _serve
+    config.load()
+  File "C:\Users\Dani\AppData\Local\Programs\Python\Python310\lib\site-packages\uvicorn\config.py", line 423, in load
+    if self.ssl_context_factory is not None:
+AttributeError: 'Config' object has no attribute 'ssl_context_factory'
+WARNING:  WatchFiles detected changes in 'auth.py'. Reloading...
+Process SpawnProcess-21:
+Traceback (most recent call last):
+  File "C:\Users\Dani\AppData\Local\Programs\Python\Python310\lib\multiprocessing\process.py", line 315, in _bootstrap
+    self.run()
+  File "C:\Users\Dani\AppData\Local\Programs\Python\Python310\lib\multiprocessing\process.py", line 108, in run
+    self._target(*self._args, **self._kwargs)
+  File "C:\Users\Dani\AppData\Local\Programs\Python\Python310\lib\site-packages\uvicorn\_subprocess.py", line 80, in subprocess_started
+    target(sockets=sockets)
+  File "C:\Users\Dani\AppData\Local\Programs\Python\Python310\lib\site-packages\uvicorn\server.py", line 75, in run
+    return asyncio_run(self.serve(sockets=sockets), loop_factory=self.config.get_loop_factory())
+  File "C:\Users\Dani\AppData\Local\Programs\Python\Python310\lib\site-packages\uvicorn\_compat.py", line 60, in asyncio_run
+    return loop.run_until_complete(main)
+  File "C:\Users\Dani\AppData\Local\Programs\Python\Python310\lib\asyncio\base_events.py", line 646, in run_until_complete
+    return future.result()
+  File "C:\Users\Dani\AppData\Local\Programs\Python\Python310\lib\site-packages\uvicorn\server.py", line 79, in serve
+    await self._serve(sockets)
+  File "C:\Users\Dani\AppData\Local\Programs\Python\Python310\lib\site-packages\uvicorn\server.py", line 86, in _serve
+    config.load()
+  File "C:\Users\Dani\AppData\Local\Programs\Python\Python310\lib\site-packages\uvicorn\config.py", line 423, in load
+    if self.ssl_context_factory is not None:
+AttributeError: 'Config' object has no attribute 'ssl_context_factory'
+WARNING:  WatchFiles detected changes in 'auth.py'. Reloading...
+Process SpawnProcess-22:
+Traceback (most recent call last):
+  File "C:\Users\Dani\AppData\Local\Programs\Python\Python310\lib\multiprocessing\process.py", line 315, in _bootstrap
+    self.run()
+  File "C:\Users\Dani\AppData\Local\Programs\Python\Python310\lib\multiprocessing\process.py", line 108, in run
+    self._target(*self._args, **self._kwargs)
+  File "C:\Users\Dani\AppData\Local\Programs\Python\Python310\lib\site-packages\uvicorn\_subprocess.py", line 80, in subprocess_started
+    target(sockets=sockets)
+  File "C:\Users\Dani\AppData\Local\Programs\Python\Python310\lib\site-packages\uvicorn\server.py", line 75, in run
+    return asyncio_run(self.serve(sockets=sockets), loop_factory=self.config.get_loop_factory())
+  File "C:\Users\Dani\AppData\Local\Programs\Python\Python310\lib\site-packages\uvicorn\_compat.py", line 60, in asyncio_run
+    return loop.run_until_complete(main)
+  File "C:\Users\Dani\AppData\Local\Programs\Python\Python310\lib\asyncio\base_events.py", line 646, in run_until_complete
+    return future.result()
+  File "C:\Users\Dani\AppData\Local\Programs\Python\Python310\lib\site-packages\uvicorn\server.py", line 79, in serve
+    await self._serve(sockets)
+  File "C:\Users\Dani\AppData\Local\Programs\Python\Python310\lib\site-packages\uvicorn\server.py", line 86, in _serve
+    config.load()
+  File "C:\Users\Dani\AppData\Local\Programs\Python\Python310\lib\site-packages\uvicorn\config.py", line 423, in load
+    if self.ssl_context_factory is not None:
+AttributeError: 'Config' object has no attribute 'ssl_context_factory'

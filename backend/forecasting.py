@@ -95,11 +95,11 @@ async def run_forecast(
             (result["mae"], result["rmse"], result["mape"], now, run_id),
         )
 
-        # Save per-day predictions
+        # Save per-day predictions (including confidence intervals if available)
         await db.executemany(
-            "INSERT INTO forecast_predictions (run_id, date, predicted, actual) VALUES (?, ?, ?, ?)",
+            "INSERT INTO forecast_predictions (run_id, date, predicted, actual, lower, upper) VALUES (?, ?, ?, ?, ?, ?)",
             [
-                (run_id, p["date"], p["predicted"], p["actual"])
+                (run_id, p["date"], p["predicted"], p["actual"], p.get("lower"), p.get("upper"))
                 for p in result["predictions"]
             ],
         )
@@ -155,13 +155,16 @@ async def get_result(
         raise HTTPException(status_code=404, detail="Forecast run not found")
 
     async with db.execute(
-        "SELECT date, predicted, actual FROM forecast_predictions WHERE run_id = ? ORDER BY date",
+        "SELECT date, predicted, actual, lower, upper FROM forecast_predictions WHERE run_id = ? ORDER BY date",
         (run_id,),
     ) as cur:
         pred_rows = await cur.fetchall()
 
     predictions = [
-        PredictionPoint(date=r["date"], predicted=r["predicted"], actual=r["actual"])
+        PredictionPoint(
+            date=r["date"], predicted=r["predicted"], actual=r["actual"],
+            lower=r["lower"], upper=r["upper"],
+        )
         for r in pred_rows
     ]
     return ForecastDetail(run=_row_to_run(dict(row)), predictions=predictions)

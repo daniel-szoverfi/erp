@@ -15,14 +15,14 @@ export default async function DatasetDetailPage({ params }: { params: Promise<{ 
   const columns = dataset.columns
 
   return (
-    <div className="space-y-8">
+    <div className="space-y-8 animate-fade-in-up">
       <div className="flex items-center gap-3">
-        <Link href="/datasets" className="text-slate-400 hover:text-slate-600 transition-colors">
+        <Link href="/datasets" className="text-gray-400 hover:text-gray-600 transition-colors">
           <ArrowLeft className="h-5 w-5" />
         </Link>
         <div>
-          <h1 className="text-2xl font-bold text-slate-900">{dataset.name}</h1>
-          <p className="text-sm text-slate-500 mt-0.5">
+          <h1 className="text-2xl font-bold text-gray-900">{dataset.name}</h1>
+          <p className="text-sm text-gray-500 mt-0.5">
             {dataset.row_count.toLocaleString()} rows · uploaded {new Date(dataset.uploaded_at).toLocaleDateString()}
           </p>
         </div>
@@ -31,7 +31,7 @@ export default async function DatasetDetailPage({ params }: { params: Promise<{ 
       {/* Metadata */}
       <Card>
         <CardHeader>
-          <CardTitle>Columns</CardTitle>
+          <CardTitle className="text-gray-900">Columns</CardTitle>
         </CardHeader>
         <CardContent className="flex flex-wrap gap-2">
           {columns.map((col) => (
@@ -43,7 +43,7 @@ export default async function DatasetDetailPage({ params }: { params: Promise<{ 
       {/* Row preview */}
       <Card>
         <CardHeader>
-          <CardTitle>Preview (first 50 rows)</CardTitle>
+          <CardTitle className="text-gray-900">Preview (first 50 rows)</CardTitle>
         </CardHeader>
         <CardContent className="overflow-x-auto">
           <Table>
@@ -58,7 +58,7 @@ export default async function DatasetDetailPage({ params }: { params: Promise<{ 
               {rows.map((row, i) => (
                 <TableRow key={i}>
                   {columns.map((col) => (
-                    <TableCell key={col} className="text-xs text-slate-600 whitespace-nowrap">
+                    <TableCell key={col} className="text-xs text-gray-500 whitespace-nowrap">
                       {row[col] !== null && row[col] !== undefined ? String(row[col]) : "—"}
                     </TableCell>
                   ))}
@@ -74,7 +74,7 @@ export default async function DatasetDetailPage({ params }: { params: Promise<{ 
       {/* Append */}
       <Card>
         <CardHeader>
-          <CardTitle>Append New Data</CardTitle>
+          <CardTitle className="text-gray-900">Append New Data</CardTitle>
         </CardHeader>
         <CardContent>
           <AppendForm datasetId={dataset.id} />
@@ -82,9 +82,9 @@ export default async function DatasetDetailPage({ params }: { params: Promise<{ 
       </Card>
 
       {/* Delete */}
-      <Card className="border-destructive/20">
+      <Card className="border-red-200">
         <CardHeader>
-          <CardTitle className="text-destructive">Danger Zone</CardTitle>
+          <CardTitle className="text-red-600">Danger Zone</CardTitle>
         </CardHeader>
         <CardContent>
           <DeleteDatasetButton datasetId={dataset.id} datasetName={dataset.name} />

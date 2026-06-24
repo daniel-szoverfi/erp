@@ -11,13 +11,49 @@ import { getDatasets, runForecast } from "@/lib/api"
 import type { DatasetOut, ModelName } from "@/lib/types"
 import { Loader2, Play } from "lucide-react"
 
-const MODELS: { value: ModelName; label: string; eta: string }[] = [
-  { value: "hw", label: "Holt-Winters", eta: "~5s" },
-  { value: "prophet", label: "Prophet", eta: "~20s" },
-  { value: "sarimax", label: "SARIMAX", eta: "~30s" },
-  { value: "prophetxgb", label: "Prophet + XGBoost", eta: "~45s" },
-  { value: "tbats", label: "TBATS", eta: "~2–3 min" },
-  { value: "ensemble", label: "Ensemble (weighted)", eta: "~2 min" },
+const MODELS: { value: ModelName; label: string; eta: string; description: string; supports_factors: boolean }[] = [
+  {
+    value: "hw",
+    label: "Holt-Winters",
+    eta: "~5s",
+    description: "Classic exponential smoothing. Best for data with a clear weekly rhythm and stable trend. Fast and reliable as a baseline. Does not use external factors.",
+    supports_factors: false,
+  },
+  {
+    value: "prophet",
+    label: "Prophet",
+    eta: "~20s",
+    description: "Facebook's forecasting model. Handles holidays, trend changes, and seasonal patterns well. Good choice for retail data with promotional events.",
+    supports_factors: true,
+  },
+  {
+    value: "sarimax",
+    label: "SARIMAX",
+    eta: "~30s",
+    description: "Statistical model that automatically selects the best AR/MA order. Works well when external factors (weather, promotions) have a direct linear impact on sales.",
+    supports_factors: true,
+  },
+  {
+    value: "prophetxgb",
+    label: "Prophet + XGBoost",
+    eta: "~45s",
+    description: "Hybrid model: Prophet extracts trend and seasonality, then XGBoost refines predictions using all external features. Most powerful option for complex patterns.",
+    supports_factors: true,
+  },
+  {
+    value: "tbats",
+    label: "TBATS",
+    eta: "~2–3 min",
+    description: "Handles multiple overlapping seasonal cycles (weekly + yearly). Best when your data has strong annual seasonality alongside weekly patterns. No external factors.",
+    supports_factors: false,
+  },
+  {
+    value: "ensemble",
+    label: "Ensemble (weighted)",
+    eta: "~2 min",
+    description: "Runs Prophet, Holt-Winters, SARIMAX, and TBATS then averages their predictions. Most robust — reduces risk of any single model failing badly.",
+    supports_factors: false,
+  },
 ]
 
 export function ForecastForm() {
@@ -67,6 +103,7 @@ export function ForecastForm() {
   }
 
   const selectedModel = MODELS.find((m) => m.value === model)
+  const selectedDataset = datasets.find((d) => String(d.id) === datasetId)
 
   return (
     <form onSubmit={handleSubmit} className="space-y-6 max-w-lg">
@@ -85,6 +122,15 @@ export function ForecastForm() {
             ))}
           </SelectContent>
         </Select>
+        {selectedDataset && (
+          <p className="text-xs text-gray-400">
+            Date range:{" "}
+            <span className="text-gray-600 font-medium">
+              {selectedDataset.min_date ?? "?"} → {selectedDataset.max_date ?? "?"}
+            </span>
+            {" "}· Use a date within this range for backtesting, or after it for future forecasting.
+          </p>
+        )}
       </div>
 
       {/* Model */}
@@ -97,13 +143,18 @@ export function ForecastForm() {
           <SelectContent>
             {MODELS.map((m) => (
               <SelectItem key={m.value} value={m.value}>
-                {m.label} <span className="text-muted-foreground ml-1">{m.eta}</span>
+                {m.label} <span className="text-gray-400 ml-1">{m.eta}</span>
               </SelectItem>
             ))}
           </SelectContent>
         </Select>
         {selectedModel && (
-          <p className="text-xs text-muted-foreground">Expected runtime: {selectedModel.eta}</p>
+          <div className="rounded-md bg-gray-50 border border-gray-200 px-3 py-2.5 text-xs text-gray-600 leading-relaxed">
+            {selectedModel.description}
+            {!selectedModel.supports_factors && (
+              <span className="block mt-1 text-gray-400">External factor toggles are ignored by this model.</span>
+            )}
+          </div>
         )}
       </div>
 
@@ -115,10 +166,11 @@ export function ForecastForm() {
           type="date"
           value={forecastStart}
           onChange={(e) => setForecastStart(e.target.value)}
+          min={selectedDataset?.min_date ?? undefined}
           required
         />
-        <p className="text-xs text-muted-foreground">
-          Model trains on all data before this date. Use a date within the dataset for backtesting.
+        <p className="text-xs text-gray-400">
+          Model trains on all data before this date.
         </p>
       </div>
 
@@ -138,7 +190,7 @@ export function ForecastForm() {
       {/* Factor toggles */}
       <div className="space-y-3">
         <Label className="text-sm font-medium">External factors</Label>
-        <p className="text-xs text-muted-foreground -mt-1">Only affect Prophet, SARIMAX, ProphetXGB</p>
+        <p className="text-xs text-gray-400 -mt-1">Only affect Prophet, SARIMAX, ProphetXGB</p>
         {[
           { id: "holidays", label: "Holidays & Events", value: useHolidays, setter: setUseHolidays },
           { id: "weather", label: "Weather (temp, humidity, rainfall)", value: useWeather, setter: setUseWeather },
@@ -147,12 +199,17 @@ export function ForecastForm() {
         ].map(({ id, label, value, setter }) => (
           <div key={id} className="flex items-center justify-between">
             <Label htmlFor={id} className="font-normal text-sm cursor-pointer">{label}</Label>
-            <Switch id={id} checked={value} onCheckedChange={setter} />
+            <Switch
+              id={id}
+              checked={value}
+              onCheckedChange={setter}
+              disabled={selectedModel && !selectedModel.supports_factors}
+            />
           </div>
         ))}
       </div>
 
-      {error && <p className="text-sm text-destructive">{error}</p>}
+      {error && <p className="text-sm text-red-600">{error}</p>}
 
       <Button type="submit" disabled={loading || !datasetId || !forecastStart} className="w-full">
         {loading ? (

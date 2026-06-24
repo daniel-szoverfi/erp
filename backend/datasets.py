@@ -11,7 +11,7 @@ from fastapi import APIRouter, Depends, HTTPException, UploadFile, File, Form, s
 
 from auth import get_current_company
 from database import UPLOAD_DIR, get_db
-from schemas import DatasetOut, DatasetPreview
+from schemas import DatasetOut, DatasetPreview, DatasetQuality, AppendResult
 
 router = APIRouter()
 
@@ -26,6 +26,8 @@ def _row_to_dataset(row: dict) -> DatasetOut:
         filename=row["filename"],
         row_count=row["row_count"],
         columns=json.loads(row["columns"]),
+        min_date=row.get("min_date"),
+        max_date=row.get("max_date"),
         uploaded_at=row["uploaded_at"],
     )
 
@@ -77,9 +79,12 @@ async def upload_dataset(
     save_path.write_bytes(content)
 
     cols_json = json.dumps(list(df.columns))
+    df["Date"] = pd.to_datetime(df["Date"])
+    min_date = df["Date"].min().strftime("%Y-%m-%d")
+    max_date = df["Date"].max().strftime("%Y-%m-%d")
     async with db.execute(
-        "INSERT INTO datasets (company_id, name, filename, row_count, columns) VALUES (?, ?, ?, ?, ?)",
-        (company["id"], dataset_name, safe_filename, len(df), cols_json),
+        "INSERT INTO datasets (company_id, name, filename, row_count, columns, min_date, max_date) VALUES (?, ?, ?, ?, ?, ?, ?)",
+        (company["id"], dataset_name, safe_filename, len(df), cols_json, min_date, max_date),
     ) as cur:
         dataset_id = cur.lastrowid
     await db.commit()
@@ -107,14 +112,34 @@ async def preview_dataset(
 
     row = dict(row)
     csv_path = UPLOAD_DIR / row["filename"]
-    df = pd.read_csv(csv_path, nrows=50)
-    # Replace NaN with None so JSON serialises cleanly
-    rows = df.where(pd.notna(df), None).to_dict(orient="records")
 
-    return DatasetPreview(dataset=_row_to_dataset(row), rows=rows)
+    # Load full CSV for quality analysis, preview only first 50
+    full_df = pd.read_csv(csv_path, parse_dates=["Date"])
+    preview_df = full_df.head(50)
+    rows = preview_df.where(pd.notna(preview_df), None).to_dict(orient="records")
+
+    # Compute quality metrics
+    full_df = full_df.sort_values("Date").reset_index(drop=True)
+    date_series = pd.to_datetime(full_df["Date"])
+    expected_range = pd.date_range(date_series.min(), date_series.max(), freq="D")
+    date_gaps = len(expected_range) - len(date_series.drop_duplicates())
+    duplicate_dates = int(full_df.duplicated(subset=["Date"]).sum())
+    missing_values = {
+        col: int(full_df[col].isna().sum())
+        for col in full_df.columns
+        if full_df[col].isna().any()
+    }
+    quality = DatasetQuality(
+        total_rows=len(full_df),
+        date_gaps=max(date_gaps, 0),
+        duplicate_dates=duplicate_dates,
+        missing_values=missing_values,
+    )
+
+    return DatasetPreview(dataset=_row_to_dataset(row), rows=rows, quality=quality)
 
 
-@router.post("/{dataset_id}/append", response_model=DatasetOut)
+@router.post("/{dataset_id}/append", response_model=AppendResult)
 async def append_dataset(
     dataset_id: int,
     file: UploadFile = File(...),
@@ -157,6 +182,11 @@ async def append_dataset(
 
     # Load existing data and merge (existing rows win on duplicate dates)
     existing_df = pd.read_csv(csv_path, parse_dates=["Date"])
+    existing_dates = set(existing_df["Date"].dt.strftime("%Y-%m-%d").tolist())
+    new_date_strs = set(new_df["Date"].dt.strftime("%Y-%m-%d").tolist())
+    rows_skipped = len(new_date_strs & existing_dates)
+    rows_added = len(new_date_strs - existing_dates)
+
     combined = (
         pd.concat([existing_df, new_df])
         .drop_duplicates(subset=["Date"], keep="first")
@@ -166,10 +196,14 @@ async def append_dataset(
 
     combined.to_csv(csv_path, index=False)
 
-    # Update row count in DB
+    combined["Date"] = pd.to_datetime(combined["Date"])
+    new_min_date = combined["Date"].min().strftime("%Y-%m-%d")
+    new_max_date = combined["Date"].max().strftime("%Y-%m-%d")
+
+    # Update row count and date range in DB
     await db.execute(
-        "UPDATE datasets SET row_count = ? WHERE id = ?",
-        (len(combined), dataset_id),
+        "UPDATE datasets SET row_count = ?, min_date = ?, max_date = ? WHERE id = ?",
+        (len(combined), new_min_date, new_max_date, dataset_id),
     )
     await db.commit()
 
@@ -179,7 +213,11 @@ async def append_dataset(
 
     async with db.execute("SELECT * FROM datasets WHERE id = ?", (dataset_id,)) as cur:
         updated = await cur.fetchone()
-    return _row_to_dataset(dict(updated))
+    return AppendResult(
+        dataset=_row_to_dataset(dict(updated)),
+        rows_added=rows_added,
+        rows_skipped=rows_skipped,
+    )
 
 
 async def _backfill_actuals(db, dataset_id: int, new_df: pd.DataFrame, new_dates: set):

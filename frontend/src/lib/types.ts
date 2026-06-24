@@ -19,12 +19,28 @@ export interface DatasetOut {
   filename: string
   row_count: number
   columns: string[]
+  min_date: string | null
+  max_date: string | null
   uploaded_at: string
+}
+
+export interface DatasetQuality {
+  total_rows: number
+  date_gaps: number
+  duplicate_dates: number
+  missing_values: Record<string, number>
 }
 
 export interface DatasetPreview {
   dataset: DatasetOut
   rows: Record<string, unknown>[]
+  quality: DatasetQuality
+}
+
+export interface AppendResult {
+  dataset: DatasetOut
+  rows_added: number
+  rows_skipped: number
 }
 
 export interface ForecastRequest {
@@ -61,6 +77,8 @@ export interface PredictionPoint {
   date: string
   predicted: number
   actual: number | null
+  lower: number | null
+  upper: number | null
 }
 
 export interface ForecastDetail {

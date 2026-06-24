@@ -12,7 +12,7 @@ export function AppendForm({ datasetId }: { datasetId: number }) {
   const router = useRouter()
   const [loading, setLoading] = useState(false)
   const [error, setError] = useState<string | null>(null)
-  const [success, setSuccess] = useState<string | null>(null)
+  const [feedback, setFeedback] = useState<{ added: number; skipped: number } | null>(null)
   const fileRef = useRef<HTMLInputElement>(null)
 
   async function handleSubmit(e: React.FormEvent) {
@@ -22,10 +22,10 @@ export function AppendForm({ datasetId }: { datasetId: number }) {
 
     setLoading(true)
     setError(null)
-    setSuccess(null)
+    setFeedback(null)
     try {
-      const updated = await appendDataset(datasetId, file)
-      setSuccess(`Dataset updated — now ${updated.row_count} rows.`)
+      const result = await appendDataset(datasetId, file)
+      setFeedback({ added: result.rows_added, skipped: result.rows_skipped })
       router.refresh()
       if (fileRef.current) fileRef.current.value = ""
     } catch (err) {
@@ -44,8 +44,13 @@ export function AppendForm({ datasetId }: { datasetId: number }) {
           Must have the same columns as the original. Duplicate dates are skipped.
         </p>
       </div>
-      {error && <p className="text-sm text-destructive">{error}</p>}
-      {success && <p className="text-sm text-green-600">{success}</p>}
+      {error && <p className="text-sm text-red-600">{error}</p>}
+      {feedback && (
+        <p className="text-sm text-emerald-600">
+          {feedback.added} row{feedback.added !== 1 ? "s" : ""} added
+          {feedback.skipped > 0 && `, ${feedback.skipped} duplicate${feedback.skipped !== 1 ? "s" : ""} skipped`}.
+        </p>
+      )}
       <Button type="submit" variant="outline" disabled={loading}>
         {loading ? <Loader2 className="h-4 w-4 animate-spin mr-2" /> : <PlusCircle className="h-4 w-4 mr-2" />}
         {loading ? "Appending…" : "Append Rows"}

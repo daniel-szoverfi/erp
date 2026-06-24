@@ -3,6 +3,9 @@ import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card"
 import { Badge } from "@/components/ui/badge"
 import { StatusBadge } from "@/components/status-badge"
 import { ForecastChart } from "@/components/forecast-chart"
+import { ForecastPoller } from "@/components/forecast-poller"
+import { DownloadCsvButton } from "@/components/download-csv-button"
+import { UploadActualsForm } from "@/components/upload-actuals-form"
 import { Separator } from "@/components/ui/separator"
 import type { ForecastStatus } from "@/lib/types"
 import Link from "next/link"
@@ -19,6 +22,8 @@ export default async function ForecastDetailPage({ params }: { params: Promise<{
     if (ds) datasetName = ds.name
   } catch {}
 
+  const actualsCount = predictions.filter((p) => p.actual !== null).length
+
   const metrics = [
     { label: "MAPE", value: run.mape !== null ? `${run.mape.toFixed(2)}%` : "N/A", note: "Mean abs % error" },
     { label: "MAE", value: run.mae !== null ? run.mae.toFixed(2) : "N/A", note: "Mean abs error" },
@@ -33,20 +38,25 @@ export default async function ForecastDetailPage({ params }: { params: Promise<{
   ]
 
   return (
-    <div className="space-y-8">
+    <div className="space-y-8 animate-fade-in-up">
+      <ForecastPoller status={run.status as ForecastStatus} />
       <div className="flex items-center gap-3">
-        <Link href="/dashboard" className="text-slate-400 hover:text-slate-600 transition-colors">
+        <Link href="/forecasts" className="text-gray-400 hover:text-gray-600 transition-colors">
           <ArrowLeft className="h-5 w-5" />
         </Link>
         <div>
-          <h1 className="text-2xl font-bold text-slate-900">
+          <h1 className="text-2xl font-bold text-gray-900">
             {run.model_name.toUpperCase()} Forecast
           </h1>
-          <p className="text-sm text-slate-500 mt-0.5">
+          <p className="text-sm text-gray-500 mt-0.5">
             {datasetName} · {run.forecast_start} · {run.forecast_days} days
           </p>
         </div>
-        <div className="ml-auto">
+        <div className="ml-auto flex items-center gap-2">
+          <DownloadCsvButton
+            predictions={predictions}
+            filename={`forecast-${run.id}-${run.model_name}.csv`}
+          />
           <StatusBadge status={run.status as ForecastStatus} />
         </div>
       </div>
@@ -54,13 +64,13 @@ export default async function ForecastDetailPage({ params }: { params: Promise<{
       {/* Metric cards */}
       <div className="grid grid-cols-1 gap-4 sm:grid-cols-3">
         {metrics.map(({ label, value, note }) => (
-          <Card key={label}>
+          <Card key={label} className="hover:shadow-md cursor-default">
             <CardHeader className="pb-2">
-              <CardTitle className="text-sm font-medium text-muted-foreground">{label}</CardTitle>
+              <CardTitle className="text-sm font-medium text-gray-500">{label}</CardTitle>
             </CardHeader>
             <CardContent>
-              <div className="text-3xl font-bold">{value}</div>
-              <p className="text-xs text-muted-foreground mt-1">{note}</p>
+              <div className="text-3xl font-bold text-gray-900">{value}</div>
+              <p className="text-xs text-gray-400 mt-1">{note}</p>
             </CardContent>
           </Card>
         ))}
@@ -69,54 +79,61 @@ export default async function ForecastDetailPage({ params }: { params: Promise<{
       {/* Chart */}
       <Card>
         <CardHeader>
-          <CardTitle>Predicted vs Actual</CardTitle>
+          <CardTitle className="text-gray-900">Predicted vs Actual</CardTitle>
         </CardHeader>
         <CardContent>
           <ForecastChart predictions={predictions} />
         </CardContent>
       </Card>
 
+      {/* Upload Actuals */}
+      <UploadActualsForm
+        datasetId={run.dataset_id}
+        totalDays={run.forecast_days}
+        actualsCount={actualsCount}
+      />
+
       <Separator />
 
       {/* Run details */}
       <Card>
         <CardHeader>
-          <CardTitle>Run Details</CardTitle>
+          <CardTitle className="text-gray-900">Run Details</CardTitle>
         </CardHeader>
         <CardContent className="space-y-4">
           <div className="grid grid-cols-2 gap-4 text-sm">
             <div>
-              <p className="text-muted-foreground">Dataset</p>
-              <p className="font-medium">{datasetName}</p>
+              <p className="text-gray-500">Dataset</p>
+              <p className="font-medium text-gray-800">{datasetName}</p>
             </div>
             <div>
-              <p className="text-muted-foreground">Model</p>
-              <p className="font-medium">{run.model_name.toUpperCase()}</p>
+              <p className="text-gray-500">Model</p>
+              <p className="font-medium text-gray-800">{run.model_name.toUpperCase()}</p>
             </div>
             <div>
-              <p className="text-muted-foreground">Forecast start</p>
-              <p className="font-medium">{run.forecast_start}</p>
+              <p className="text-gray-500">Forecast start</p>
+              <p className="font-medium text-gray-800">{run.forecast_start}</p>
             </div>
             <div>
-              <p className="text-muted-foreground">Days</p>
-              <p className="font-medium">{run.forecast_days}</p>
+              <p className="text-gray-500">Days</p>
+              <p className="font-medium text-gray-800">{run.forecast_days}</p>
             </div>
             {run.started_at && (
               <div>
-                <p className="text-muted-foreground">Started</p>
-                <p className="font-medium">{new Date(run.started_at).toLocaleString()}</p>
+                <p className="text-gray-500">Started</p>
+                <p className="font-medium text-gray-800">{new Date(run.started_at).toLocaleString()}</p>
               </div>
             )}
             {run.completed_at && (
               <div>
-                <p className="text-muted-foreground">Completed</p>
-                <p className="font-medium">{new Date(run.completed_at).toLocaleString()}</p>
+                <p className="text-gray-500">Completed</p>
+                <p className="font-medium text-gray-800">{new Date(run.completed_at).toLocaleString()}</p>
               </div>
             )}
           </div>
 
           <div>
-            <p className="text-sm text-muted-foreground mb-2">External factors used</p>
+            <p className="text-sm text-gray-500 mb-2">External factors used</p>
             <div className="flex flex-wrap gap-2">
               {factorToggles.map(({ label, active }) => (
                 <Badge key={label} variant={active ? "success" : "muted"}>
@@ -127,9 +144,9 @@ export default async function ForecastDetailPage({ params }: { params: Promise<{
           </div>
 
           {run.error_message && (
-            <div className="rounded-md bg-destructive/10 p-3">
-              <p className="text-sm text-destructive font-medium">Error</p>
-              <p className="text-sm text-destructive/80 mt-1">{run.error_message}</p>
+            <div className="rounded-md bg-red-50 border border-red-200 p-3">
+              <p className="text-sm text-red-600 font-medium">Error</p>
+              <p className="text-sm text-red-500 mt-1">{run.error_message}</p>
             </div>
           )}
         </CardContent>
